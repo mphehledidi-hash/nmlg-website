@@ -1048,3 +1048,26 @@ html,body{overscroll-behavior-y:auto}
 @media(prefers-reduced-motion:reduce){
  .principle-animated.tile-enter>.principle-motion,.principle-animated.tile-enter::after,.principle-animated.tile-enter .principle-motion>span,.principle-animated.tile-enter .principle-motion>p,.poster-animated.row-enter .poster-bio,.poster-animated.row-enter .poster-portrait,.poster-animated.row-enter .poster-credentials,.poster-animated.row-enter .poster-bigword{animation:none!important}
 }
+
+/* V20 — Official brand assets and quieter, editorial people section. */
+.official-brand{display:flex;align-items:center;flex:0 0 auto;min-width:0}
+.official-logo{display:block;width:auto;height:clamp(34px,3.6vw,49px);max-width:190px;object-fit:contain;object-position:left center}
+.nav .official-brand{padding-inline:0}
+.hero-mark .hero-brand-mark{display:block;width:31%;height:auto;position:relative;z-index:1}
+.footer .official-logo{height:38px;max-width:160px}
+.footer-statement .footer-brand-mark{width:clamp(90px,14vw,210px);height:auto;max-height:235px;object-fit:contain;opacity:.85;margin-bottom:8px}
+.footer-statement{align-items:end}
+.team.team-poster .poster-title{font-size:clamp(66px,11.6vw,210px);line-height:.88;letter-spacing:-.035em;margin:clamp(25px,3vw,45px) 0 clamp(23px,2.8vw,42px)}
+.poster-sub{padding-bottom:clamp(48px,5.8vw,86px)}
+.poster-sub .people-intro{font-family:var(--serif);font-size:clamp(23px,3.05vw,44px);font-weight:400;letter-spacing:-.035em;line-height:1.23;max-width:880px;color:#e9edf1;text-align:center;text-wrap:balance}
+.people-intro em{font-weight:400;color:var(--sky)}
+.poster-credentials{max-width:100%}
+@media(min-width:1001px) and (max-width:1250px){.nav .official-logo{height:37px;max-width:143px}.navlinks{gap:7px}.navlinks a{padding-inline:5px}}
+@media(max-width:700px){
+ .nav .official-logo{height:35px;max-width:145px}
+ .footer .official-logo{height:30px}
+ .footer-statement .footer-brand-mark{width:85px;max-height:100px}
+ .team.team-poster .poster-title{font-size:clamp(48px,13vw,92px)}
+ .poster-sub .people-intro{font-size:clamp(20px,5.5vw,30px);line-height:1.33}
+ .poster-sub{padding-bottom:45px}
+}
