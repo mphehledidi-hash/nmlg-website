@@ -42,28 +42,42 @@ window.addEventListener('DOMContentLoaded',()=>{
     for(const entry of entries){if(entry.isIntersecting){entry.target.classList.add('v12-arrived');observer.unobserve(entry.target);}}
    },{threshold:0.01});
    $$('.about-copy p,.practice-head p,.contact-intro').forEach(el=>observer.observe(el));
-   // Observe the stationary outer heading and animate its child. Reset only after the heading fully exits.
-   const headingObserver=new IntersectionObserver(entries=>{
-    for(const entry of entries){
-     if(!entry.isIntersecting){entry.target.classList.remove('slide-enter');continue;}
-     if(entry.intersectionRatio>=.01&&!reduced.matches)entry.target.classList.add('slide-enter');
-    }
-   },{threshold:[0,.01]});
-   $$('.heading-slide').forEach(el=>headingObserver.observe(el));
-   const tileObserver=new IntersectionObserver(entries=>{
-    for(const entry of entries){
-     if(!entry.isIntersecting){entry.target.classList.remove('tile-enter');continue;}
-     if(entry.intersectionRatio>=.08&&!reduced.matches)entry.target.classList.add('tile-enter');
-    }
-   },{threshold:[0,.08]});
-   $$('.principle-animated').forEach(el=>tileObserver.observe(el));
-   const peopleObserver=new IntersectionObserver(entries=>{
-    for(const entry of entries){
-     if(!entry.isIntersecting){entry.target.classList.remove('row-enter');continue;}
-     if(entry.intersectionRatio>=.12&&!reduced.matches)entry.target.classList.add('row-enter');
-    }
-   },{threshold:[0,.12]});
-   $$('.poster-animated').forEach(el=>peopleObserver.observe(el));
+   // Use a single observer on touch screens. Trigger slightly before entering
+   // the visible area; reset only once safely outside it, preventing edge flicker.
+   const mobileMotion=matchMedia('(max-width:700px), (max-width:1000px) and (pointer:coarse)').matches;
+   function motionClass(el){return el.classList.contains('heading-slide')?'slide-enter':el.classList.contains('principle-animated')?'tile-enter':'row-enter';}
+   if(mobileMotion){
+    const mobileObserver=new IntersectionObserver(entries=>{
+     for(const entry of entries){
+      const cls=motionClass(entry.target);
+      if(!entry.isIntersecting)entry.target.classList.remove(cls);
+      else if(!reduced.matches)entry.target.classList.add(cls);
+     }
+    },{rootMargin:'65px 0px 65px 0px',threshold:0});
+    $$('.heading-slide,.principle-animated,.poster-animated').forEach(el=>mobileObserver.observe(el));
+   }else{
+    const headingObserver=new IntersectionObserver(entries=>{
+     for(const entry of entries){
+      if(!entry.isIntersecting){entry.target.classList.remove('slide-enter');continue;}
+      if(entry.intersectionRatio>=.01&&!reduced.matches)entry.target.classList.add('slide-enter');
+     }
+    },{threshold:[0,.01]});
+    $$('.heading-slide').forEach(el=>headingObserver.observe(el));
+    const tileObserver=new IntersectionObserver(entries=>{
+     for(const entry of entries){
+      if(!entry.isIntersecting){entry.target.classList.remove('tile-enter');continue;}
+      if(entry.intersectionRatio>=.08&&!reduced.matches)entry.target.classList.add('tile-enter');
+     }
+    },{threshold:[0,.08]});
+    $$('.principle-animated').forEach(el=>tileObserver.observe(el));
+    const peopleObserver=new IntersectionObserver(entries=>{
+     for(const entry of entries){
+      if(!entry.isIntersecting){entry.target.classList.remove('row-enter');continue;}
+      if(entry.intersectionRatio>=.12&&!reduced.matches)entry.target.classList.add('row-enter');
+     }
+    },{threshold:[0,.12]});
+    $$('.poster-animated').forEach(el=>peopleObserver.observe(el));
+   }
    document.documentElement.classList.add('motion-v12');
   }catch(error){document.documentElement.classList.remove('motion-v12');console.warn('Optional text motion disabled.',error);}
  }

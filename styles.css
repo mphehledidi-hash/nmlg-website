@@ -1248,3 +1248,31 @@ html,body{overscroll-behavior-y:auto}
  .mobile-menu,.menu-shade,.menu-toggle span{transition:none!important}
  .scroll-cue i:after{animation:none}
 }
+
+/* V23 — touch-first motion: short, compositor-friendly entrance sequences.
+   The stationary observed box never moves; mobile animations do not overlap. */
+@media(max-width:1000px) and (pointer:coarse), (max-width:700px){
+ .heading-slide{--heading-travel:clamp(18px,5vw,32px)}
+ #hero-title.heading-slide{--heading-travel:28px}
+ .heading-slide.slide-enter>.heading-motion,#hero-title.heading-slide.slide-enter>.heading-motion{
+  animation:mobileHeadingEase .76s cubic-bezier(.22,.61,.36,1) both;
+ }
+ @keyframes mobileHeadingEase{from{opacity:.72;transform:translate3d(var(--heading-start),0,0)}to{opacity:1;transform:translate3d(0,0,0)}}
+ .motion-v12 .hero-anim,.motion-v12 .v12-arrived{animation:none!important;opacity:1;translate:none}
+ .principle-animated.tile-enter>.principle-motion{animation:mobileTileEase .8s cubic-bezier(.22,.61,.36,1) both;animation-delay:0s}
+ .principle-animated.tile-enter .principle-motion>span,.principle-animated.tile-enter .principle-motion>p{animation:none!important}
+ .principle-animated.tile-enter::after{animation:mobileRuleEase .65s ease-out both;animation-delay:0s;height:1px}
+ @keyframes mobileTileEase{from{opacity:.65;transform:translate3d(0,26px,0)}to{opacity:1;transform:translate3d(0,0,0)}}
+ @keyframes mobileRuleEase{from{opacity:.35;transform:scaleX(.15)}to{opacity:.8;transform:scaleX(1)}}
+ .poster-animated.row-enter .poster-bio,.poster-animated.row-enter .poster-credentials{animation:mobilePeopleEase .74s cubic-bezier(.22,.61,.36,1) both;animation-delay:0s}
+ .poster-animated.row-enter .poster-portrait{animation:none!important;opacity:1;transform:none}
+ @keyframes mobilePeopleEase{from{opacity:.65;transform:translate3d(0,13px,0)}to{opacity:1;transform:translate3d(0,0,0)}}
+ .poster-portrait.has-photo img{filter:none}
+ .poster-portrait.has-photo:not(.mock-photo) img{filter:grayscale(1)}
+ .hero-photo,.firm-visual-photo,.manifesto-bg,.poster-bigword{animation:none!important;transform:none!important}
+ .scroll-cue i:after{animation:none;transform:none;opacity:.6}
+ .nav,.nav.scrolled{box-shadow:none;transition:background .2s}
+}
+@media(prefers-reduced-motion:reduce){
+ .heading-slide.slide-enter>.heading-motion,#hero-title.heading-slide.slide-enter>.heading-motion,.principle-animated.tile-enter>.principle-motion,.principle-animated.tile-enter::after,.poster-animated.row-enter .poster-bio,.poster-animated.row-enter .poster-credentials{animation:none!important}
+}
