@@ -660,3 +660,125 @@ body{background:var(--night);color:#eef2f6}
  .motion-ready .reveal:not(.revealed){opacity:1;transform:none}
  .hero-orbit,.hero-content,.hero-frame,.hero-photo,.manifesto-bg,.firm-visual-photo,.firm-visual-secondary,.firm-visual-secondary img{animation:none!important;transform:none!important}
 }
+
+/* V11 / Noir Motion. One scroll source, visible content, explicit motion layers. */
+:root{--night:#000;--graphite:#0b0d10;--slate:#141a22;--sky:#b8ddf7;--blue:#b8ddf7;--text-soft:#c1cbd4}
+html,body{background:#000;color:#edf2f6}
+body{overflow-x:clip}
+.nav,.nav.scrolled{background:#080b10f5;border-color:#b8ddf731}
+.mobile-menu{background:#0b0e13}
+.hero-stage,.hero,.hero-media{background:#000}
+.hero-media:before{background:#000;opacity:.16}
+.hero-media:after{background:linear-gradient(90deg,#000 0%,#0009 23%,#0001 65%),linear-gradient(0deg,#000c,transparent 56%)}
+.hero:after{background:linear-gradient(90deg,#000 0%,#000 17%,#0009 37%,transparent 77%)}
+.hero-bottom{border:0!important;padding-top:0}
+.hero-index{border:0!important;padding-top:0}
+.hero h1{letter-spacing:-.065em}
+.hero .eyebrow{color:#b8ddf7}
+.hero-frame{border-color:#b8ddf74a}
+.hero-orbit{transform-origin:50% 50%}
+.hero-mark span{color:var(--sky)}
+.about{background:#0c0e12}
+.about-copy{border-color:#b8ddf72f}
+.firm-visual{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(15px,3vw,44px);align-items:end}
+.firm-visual-main{aspect-ratio:1.35;background:#101319}
+.firm-visual-secondary{aspect-ratio:.87;background:#101319;margin-bottom:clamp(12px,4vw,65px)}
+.firm-visual-photo{background:none;inset:-16% 0;overflow:hidden}
+.visual-slide{position:absolute;inset:0;opacity:0;transition:opacity .8s cubic-bezier(.22,1,.36,1);background-size:cover;background-position:center}
+.visual-slide.is-current{opacity:1}
+.visual-architecture{background-image:linear-gradient(0deg,#0002,#0002),url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1440&q=72&sat=-100')}
+.visual-library{background-image:linear-gradient(0deg,#0002,#0002),url('assets/legal-library.webp')}
+.visual-controls{position:absolute;z-index:3;bottom:12px;right:12px;display:flex;gap:8px;align-items:center;color:#e1eef9;background:#080b10ee;padding:5px}
+.visual-controls button{background:none;border:1px solid #b8ddf766;color:var(--sky);width:34px;height:34px;font-size:18px;line-height:1}
+.visual-controls button:hover{background:var(--sky);color:#000}
+.visual-count{font-size:9px;letter-spacing:.08em;min-width:45px;text-align:center}
+.firm-visual-main:after,.firm-visual-secondary:after{background:linear-gradient(0deg,#000b,transparent 33%)}
+.firm-visual-caption{border-color:#b8ddf73d}
+.firm-strip{background:#141e29;grid-template-columns:1fr 1.3fr;gap:18px;position:relative;border-color:#b8ddf73c}
+.firm-strip p{font-size:clamp(21px,2.7vw,43px)}
+.firm-strip-link{grid-column:2;justify-self:start;display:flex;align-items:center;gap:20px;padding:9px 0;border-bottom:1px solid #b8ddf76b;font-size:10px;font-weight:700;letter-spacing:.13em;color:var(--sky)}
+.firm-strip-link span{font-size:16px}
+.discipline-index{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 30px;margin-top:0;border-top:1px solid #b8ddf745}
+.discipline-index a{display:grid;grid-template-columns:28px minmax(0,1fr) 20px;gap:12px;align-items:center;padding:17px 0;border-bottom:1px solid #b8ddf733;color:#dbe6ef;min-height:55px}
+.discipline-index a span{color:var(--sky);font-size:10px;letter-spacing:.1em}
+.discipline-index a strong{font-size:clamp(13px,1.4vw,20px);font-weight:500;line-height:1.35;transition:transform .25s}
+.discipline-index a i{font-style:normal;color:var(--sky);text-align:right}
+.discipline-index a:hover strong{transform:translateX(5px);color:var(--sky)}
+.principles{margin-top:45px}
+.manifesto-stage,.manifesto{background:#000}
+.manifesto-inner{background:#0b0e13}
+.manifesto .display{color:#f1f3f6}
+.manifesto .display em{color:var(--sky)}
+.manifesto-image{background:#000}
+.manifesto-bg{background:linear-gradient(0deg,#0005,#0001),url('assets/legal-library.webp') center/cover no-repeat}
+.marquee{background:#0d131b;border-block:1px solid #b8ddf73c}
+.practice{background:#000}
+.practice-index{color:var(--sky)}
+.service{border-color:#b8ddf734;scroll-margin-top:0}
+.service[open]{background:#101821}
+.service summary{padding-block:30px}
+.service[open] .service-content{animation:serviceReveal .42s cubic-bezier(.22,1,.36,1) both}
+@keyframes serviceReveal{from{opacity:0;translate:0 10px}to{opacity:1;translate:0 0}}
+.team.team-poster{--poster-bg:#000;--poster-line:#b8ddf7a0}
+.poster-roster{gap:clamp(26px,3vw,46px)}
+.poster-person{overflow:visible;isolation:isolate}
+.poster-portrait{margin-block:-10px;min-height:0;align-self:stretch;z-index:4;isolation:isolate;border-inline:1px solid #b8ddf78a;background:#223b51;color:#c2def3}
+.poster-portrait.has-photo img{height:100%;width:100%;inset:0;object-fit:cover;object-position:38% 45%}
+.poster-portrait.has-photo{box-shadow:0 0 0 1px #b8ddf74d}
+.poster-portrait:not(.has-photo){box-shadow:0 0 0 1px #b8ddf74d}
+.poster-bigword{color:#b8ddf71b}
+.contact{background:#0b0d10}
+.contact-form{background:#000}
+.footer{background:#000}
+.footer-statement>span:last-child{color:#b8ddf7}
+.chapter-rail a{color:#b8ddf7}
+.kinetic-clip{display:block;overflow:hidden;padding-bottom:.09em;margin-bottom:-.09em}
+.kinetic-line{display:block;transform:translate3d(0,0,0)}
+/* Reveal only when a functioning observer has been initialized. */
+.motion-ready .kinetic-title .kinetic-line{transition:transform 1.05s cubic-bezier(.19,1,.22,1),opacity .7s ease;transition-delay:calc(var(--line-i,0)*125ms)}
+.motion-ready .kinetic-title:not(.kinetic-in) .kinetic-line{transform:translate3d(0,112%,0);opacity:.1}
+.motion-ready .kinetic-title.kinetic-in .kinetic-line{transform:translate3d(0,0,0);opacity:1}
+.motion-ready .hero h1 .hero-anim{animation:heroTypeIn 1.25s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(var(--hero-i,0)*125ms)}
+@keyframes heroTypeIn{from{opacity:0;transform:translate3d(0,75px,0) skewY(3deg)}to{opacity:1;transform:translate3d(0,0,0) skewY(0)}}
+.motion-ready .reveal{transition:opacity .7s ease,transform .95s cubic-bezier(.19,1,.22,1)}
+.motion-ready .reveal:not(.revealed){transform:translate3d(0,30px,0)}
+.motion-ready .poster-person .poster-bio h3,.motion-ready .poster-person .poster-bio p{transition:transform .8s cubic-bezier(.19,1,.22,1),opacity .65s;transition-delay:100ms}
+.motion-ready .poster-person:not(.row-in) .poster-bio h3,.motion-ready .poster-person:not(.row-in) .poster-bio p{transform:translate3d(-22px,0,0);opacity:.2}
+.motion-ready .poster-person.poster-reverse:not(.row-in) .poster-bio h3,.motion-ready .poster-person.poster-reverse:not(.row-in) .poster-bio p{transform:translate3d(22px,0,0)}
+/* JS drives these exact layers, so old browser scroll-timeline support cannot disable motion. */
+.hero-photo,.hero-content,.hero-frame,.hero-orbit,.manifesto-bg,.firm-visual-photo,.firm-visual-secondary,.firm-visual-secondary img,.poster-bigword{animation:none!important}
+.hero-photo{transform:translate3d(0,0,0) scale(1.03)}
+.hero-content{translate:none}
+.firm-visual-secondary{translate:none}
+.poster-bigword{transform:translate3d(0,-50%,0)}
+@media(min-width:701px) and (min-height:700px) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+ .hero-stage{height:133svh}
+ .manifesto-stage{height:125svh}
+}
+@media(max-width:700px){
+ .hero-media:after{background:linear-gradient(90deg,#000d,#0006),linear-gradient(0deg,#000e,transparent 60%)}
+ .hero:after{background:linear-gradient(90deg,#0004,transparent)}
+ .firm-visual{grid-template-columns:1.25fr 1fr;gap:12px}
+ .firm-visual-main{aspect-ratio:3/4}
+ .firm-visual-secondary{aspect-ratio:3/4;margin-bottom:18px}
+ .visual-controls{bottom:7px;right:7px;gap:4px;padding:3px}
+ .visual-controls button{width:26px;height:28px;font-size:14px}
+ .visual-count{font-size:8px;min-width:36px}
+ .firm-visual-main>span{bottom:48px}
+ .firm-strip{grid-template-columns:1fr;gap:16px}
+ .firm-strip-link{grid-column:1}
+ .discipline-index{grid-template-columns:1fr}
+ .discipline-index a{padding:13px 0}
+ .principles{margin-top:22px}
+ .service summary{padding-block:23px}
+ .poster-portrait{margin-block:-6px}
+ .poster-portrait.has-photo img{height:100%;object-position:35% 43%}
+ .poster-word{z-index:1}
+ .poster-roster{gap:26px}
+ .motion-ready .reveal:not(.revealed){transform:translate3d(0,18px,0)}
+}
+@media(prefers-reduced-motion:reduce){
+ .motion-ready .kinetic-title .kinetic-line,.motion-ready .poster-person .poster-bio h3,.motion-ready .poster-person .poster-bio p{opacity:1!important;transform:none!important;transition:none!important}
+ .motion-ready .hero h1 .hero-anim{animation:none!important}
+ .visual-slide{transition:none}
+}
