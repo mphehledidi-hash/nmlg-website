@@ -1645,3 +1645,21 @@ body,.hero,.practice,.footer{background:#000000}
 @media(max-width:1000px){
  .nav .menu-toggle,.nav .menu-toggle[aria-expanded=true],.nav .menu-toggle:active{border-color:transparent;border-radius:0;background:transparent;box-shadow:none}
 }
+
+/* V49 — Borderless mobile menu toggle and unified thin-stroke SVG arrows. */
+@media(max-width:1000px){
+ .nav .menu-toggle,.nav .menu-toggle[aria-expanded=true],.nav .menu-toggle:active{border:0;border-radius:0;background:transparent;box-shadow:none}
+ .nav .menu-toggle:focus-visible{outline:2px solid #fff;outline-offset:3px}
+}
+.arrow-icon{display:inline-block;flex:0 0 auto;width:1em;height:1em;vertical-align:-.12em;overflow:visible;transition:transform .28s cubic-bezier(.22,1,.36,1)}
+.navcta .arrow-icon,.pill .arrow-icon{width:16px;height:16px}
+.direct-contact .arrow-icon{width:20px;height:20px}
+.poster-end a .arrow-icon,.service-content a .arrow-icon,.backtop .arrow-icon,.copy-enquiry .arrow-icon,.retry-enquiry .arrow-icon{width:15px;height:15px}
+.service-content a,.backtop{display:inline-flex;align-items:center;gap:9px}
+.visual-controls button{display:grid;place-items:center}
+.visual-controls .arrow-icon{width:18px;height:18px}
+.navcta:hover .arrow-icon,.pill:hover .arrow-icon,.direct-contact:hover .arrow-icon,.poster-end a:hover .arrow-icon,.service-content a:hover .arrow-icon,.retry-enquiry:hover .arrow-icon,.copy-enquiry:hover .arrow-icon{transform:translate(2px,-2px)}
+.backtop:hover .arrow-icon{transform:translateY(-3px)}
+.visual-prev:hover .arrow-icon{transform:translateX(-2px)}
+.visual-next:hover .arrow-icon{transform:translateX(2px)}
+@media(prefers-reduced-motion:reduce){.arrow-icon{transition:none!important;transform:none!important}}
