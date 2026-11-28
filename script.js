@@ -41,9 +41,9 @@ window.addEventListener('DOMContentLoaded',()=>{
   try{
    $$('.hero-anim').forEach((el,i)=>el.style.setProperty('--hero-i',i));
    const observer=new IntersectionObserver(entries=>{
-    for(const entry of entries){if(entry.isIntersecting){entry.target.classList.add('v12-arrived');observer.unobserve(entry.target);}}
+    for(const entry of entries){if(entry.isIntersecting){entry.target.classList.add(entry.target.classList.contains('heading-slide')?'slide-enter':'v12-arrived');observer.unobserve(entry.target);}}
    },{threshold:0.01});
-   $$('.about .display,.about-copy p,.principle h3,.manifesto .display,.practice-head .display,.practice-head p,.poster-title,.poster-bio h3,.contact .display,.contact-intro').forEach(el=>observer.observe(el));
+   $$('.heading-slide,.about-copy p,.principle h3,.practice-head p,.poster-bio h3,.contact-intro').forEach(el=>observer.observe(el));
    document.documentElement.classList.add('motion-v12');
   }catch(error){document.documentElement.classList.remove('motion-v12');console.warn('Optional text motion disabled.',error);}
  }
