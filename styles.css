@@ -1453,3 +1453,35 @@ body,.hero,.practice,.footer{background:#000000}
 
 /* V33 — Almost-black green, retaining white and true black. */
 :root{--graphite:#020a05;--slate:#030d07}
+
+/* V34 — Soft cinematic section seams and a near-black green team roster.
+   Static gradients, no extra scroll listeners or animation layers. */
+:root{--seam-depth:clamp(46px,7vw,112px);--roster-green:#06130b;--roster-deep:#020a05}
+.hero-stage,.about,.manifesto-stage,.practice,.team.team-poster,.contact,.footer{position:relative}
+.hero-stage::after,.about::after,.manifesto-stage::after,.practice::after,.team.team-poster::after,.contact::after,.footer::after{
+ content:"";position:absolute;inset:0;pointer-events:none;z-index:6;
+ background:linear-gradient(to bottom,#000 0,rgba(0,0,0,.72) calc(var(--seam-depth)*.25),transparent var(--seam-depth),transparent calc(100% - var(--seam-depth)),rgba(0,0,0,.72) calc(100% - var(--seam-depth)*.25),#000 100%);
+}
+.hero-stage::after{
+ background:linear-gradient(to bottom,transparent calc(100% - var(--seam-depth)),rgba(0,0,0,.68) calc(100% - var(--seam-depth)*.3),#000 100%);
+}
+.footer{border-top:0}
+.footer::after{background:linear-gradient(to bottom,#000 0,transparent var(--seam-depth))}
+.team.team-poster{
+ --poster-bg:#020a05;--poster-blue:#fff;--poster-ink:#fff;--poster-line:#ffffff30;
+ background:radial-gradient(ellipse at 50% 28%,#030d07 0%,#020a05 48%,#000 100%);
+}
+.poster-person{background:var(--roster-deep);border-top-color:#ffffff30;border-bottom-color:#ffffff30}
+.poster-person .poster-bio{background:transparent}
+.poster-person .poster-word{background:linear-gradient(100deg,#020a05 0%,#06130b 100%);border-color:#ffffff22}
+.poster-person.poster-reverse .poster-word{background:linear-gradient(260deg,#020a05 0%,#06130b 100%)}
+.poster-person:not(.poster-reverse){background:linear-gradient(90deg,#06130b 0%,#020a05 38%,#020a05 100%)}
+.poster-person.poster-reverse{background:linear-gradient(270deg,#06130b 0%,#020a05 38%,#020a05 100%)}
+.poster-portrait,.poster-portrait.mock-photo{background:#030d07;border-inline-color:#ffffff44}
+.poster-bio h3,.poster-title,.poster-num,.credentials-label{color:#fff}
+.poster-credentials{color:#ddd}
+@media(max-width:700px){
+ :root{--seam-depth:clamp(30px,9vw,58px)}
+ .poster-person:not(.poster-reverse),.poster-person.poster-reverse{background:#06130b}
+ .poster-person .poster-word,.poster-person.poster-reverse .poster-word{background:#020a05}
+}
