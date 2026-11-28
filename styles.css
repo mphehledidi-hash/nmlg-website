@@ -585,3 +585,78 @@ body{background:var(--night);color:#eef2f6}
  .manifesto-bg{background-position:center}
  .poster-portrait.has-photo img{--portrait-overlap:6px}
 }
+
+/* V10 / Cinematic motion system: sticky compositions, scroll-linked image layers.
+   Native document scrolling remains the source of truth. */
+.hero-stage,.manifesto-stage{position:relative}
+.hero-stage{background:#090d12}
+.manifesto-stage{background:#182432}
+.hero-mark span{font-family:var(--serif);font-size:26px;letter-spacing:-.11em;background:none;padding:0}
+.hero-mark .hero-orbit{stroke:none;opacity:1;transform-origin:center}
+.chapter-rail{display:none}
+.firm-visual{grid-column:1/-1;position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);grid-template-rows:1fr auto;gap:clamp(14px,2vw,30px);margin-top:clamp(32px,5.5vw,90px);min-height:clamp(250px,36vw,550px)}
+.firm-visual-main,.firm-visual-secondary{position:relative;overflow:hidden;isolation:isolate;min-height:0;background:#111c27}
+.firm-visual-main{grid-column:1;grid-row:1;aspect-ratio:1.65}
+.firm-visual-photo{position:absolute;inset:-15% 0;background:linear-gradient(90deg,#090d1260,#090d1220),url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1440&q=72&sat=-100') 50% 55%/cover no-repeat}
+.firm-visual-secondary{grid-column:2;grid-row:1;align-self:end;aspect-ratio:1.12;margin-bottom:clamp(15px,2.4vw,40px)}
+.firm-visual-secondary img{position:absolute;inset:-12% 0;width:100%;height:124%;object-fit:cover;object-position:45% center}
+.firm-visual-main:after,.firm-visual-secondary:after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,#090d1299,transparent 40%);pointer-events:none}
+.firm-visual-main>span,.firm-visual-secondary>span{position:absolute;bottom:17px;left:17px;z-index:1;color:#d7eafb;font-size:9px;letter-spacing:.15em}
+.firm-visual-caption{grid-column:1/-1;display:flex;justify-content:space-between;gap:20px;border-top:1px solid #b8ddf733;padding-top:12px;color:#a3c6e1;font-size:9px;letter-spacing:.17em}
+.firm-strip{margin-top:clamp(22px,3vw,45px)}
+.about,.practice,.team,.contact,.marquee{position:relative}
+.about,.marquee{z-index:1}
+.hero-photo,.manifesto-bg{animation:none}
+.motion-ready .reveal{transition:opacity .52s ease,transform .65s cubic-bezier(.2,.7,.2,1)}
+.motion-ready .reveal:not(.revealed){transform:translate3d(0,22px,0)}
+.motion-ready .hero-anim{animation-duration:.9s;animation-delay:calc(var(--hero-i,0)*90ms)}
+@media(min-width:1100px) and (min-height:700px){
+ .chapter-rail{display:flex;flex-direction:column;position:fixed;z-index:90;right:12px;top:50%;transform:translateY(-50%);gap:12px;align-items:flex-end}
+ .chapter-rail a{display:flex;align-items:center;justify-content:flex-end;gap:7px;padding:3px 2px;color:#a9bfd1;font-size:8px;font-weight:700;letter-spacing:.07em;line-height:1.2;text-shadow:0 1px 3px #090d12}
+ .chapter-rail a>span:first-child{opacity:.7}
+ .chapter-rail a>span:last-child{max-width:0;overflow:hidden;opacity:0;white-space:nowrap;transition:max-width .23s ease,opacity .23s ease}
+ .chapter-rail a:hover>span:last-child,.chapter-rail a:focus-visible>span:last-child,.chapter-rail a[aria-current]>span:last-child{max-width:100px;opacity:1}
+ .chapter-rail a[aria-current]{color:#d8edfc}
+ .chapter-rail a[aria-current]:after{content:'';width:10px;height:1px;background:#b8ddf7}
+}
+@media(min-width:701px) and (min-height:700px) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+ .hero-stage{height:142svh;view-timeline-name:--hero-stage;view-timeline-axis:block}
+ .hero{position:sticky;top:0;height:100svh;min-height:100svh}
+ .manifesto-stage{height:132svh;view-timeline-name:--manifesto-stage;view-timeline-axis:block}
+ .manifesto{position:sticky;top:0;height:100svh;min-height:100svh}
+ @supports (animation-timeline:view()) and (animation-range:entry 0% exit 100%){
+  .hero-photo{animation:cinemaHero linear both;animation-timeline:--hero-stage;animation-range:exit 0% exit 100%}
+  .hero-content{animation:cinemaTitle linear both;animation-timeline:--hero-stage;animation-range:exit 0% exit 85%}
+  .hero-mark .hero-orbit{animation:cinemaOrbit linear both;animation-timeline:--hero-stage;animation-range:exit 0% exit 100%}
+  .hero-frame{animation:cinemaFrame linear both;animation-timeline:--hero-stage;animation-range:exit 0% exit 100%}
+  .manifesto-bg{animation:cinemaManifesto linear both;animation-timeline:--manifesto-stage;animation-range:entry 0% exit 100%}
+  .firm-visual{view-timeline-name:--firm-visual;view-timeline-axis:block}
+  .firm-visual-photo{animation:cinemaFirmPhoto linear both;animation-timeline:--firm-visual;animation-range:cover 0% cover 100%}
+  .firm-visual-secondary{animation:cinemaFirmPanel linear both;animation-timeline:--firm-visual;animation-range:cover 0% cover 100%}
+  .firm-visual-secondary img{animation:cinemaSecondary linear both;animation-timeline:--firm-visual;animation-range:cover 0% cover 100%}
+ }
+}
+@keyframes cinemaHero{from{transform:translate3d(0,-2%,0) scale(1.025)}to{transform:translate3d(0,9%,0) scale(1.09)}}
+@keyframes cinemaTitle{from{transform:translate3d(0,0,0)}to{transform:translate3d(0,-45px,0)}}
+@keyframes cinemaOrbit{from{transform:rotate(-15deg)}to{transform:rotate(140deg)}}
+@keyframes cinemaFrame{from{transform:translate3d(0,0,0)}to{transform:translate3d(0,24px,0)}}
+@keyframes cinemaManifesto{from{transform:translate3d(0,-7%,0) scale(1.02)}to{transform:translate3d(0,7%,0) scale(1.035)}}
+@keyframes cinemaFirmPhoto{from{transform:translate3d(0,-8%,0)}to{transform:translate3d(0,8%,0)}}
+@keyframes cinemaFirmPanel{from{transform:translate3d(0,20px,0)}to{transform:translate3d(0,-20px,0)}}
+@keyframes cinemaSecondary{from{transform:translate3d(0,6%,0)}to{transform:translate3d(0,-6%,0)}}
+@media(max-width:700px){
+ .hero-stage,.manifesto-stage{height:auto}
+ .hero,.manifesto{position:relative;top:auto}
+ .firm-visual{margin-top:24px;grid-template-columns:1.3fr 1fr;gap:10px;min-height:0}
+ .firm-visual-main{aspect-ratio:3/4}
+ .firm-visual-secondary{aspect-ratio:3/4;margin-bottom:12px}
+ .firm-visual-main>span,.firm-visual-secondary>span{font-size:7px;left:8px;bottom:8px;letter-spacing:.06em}
+ .firm-visual-caption{font-size:8px}
+ .motion-ready .reveal:not(.revealed){transform:translate3d(0,12px,0)}
+}
+@media(prefers-reduced-motion:reduce){
+ .hero-stage,.manifesto-stage{height:auto}
+ .hero,.manifesto{position:relative;top:auto}
+ .motion-ready .reveal:not(.revealed){opacity:1;transform:none}
+ .hero-orbit,.hero-content,.hero-frame,.hero-photo,.manifesto-bg,.firm-visual-photo,.firm-visual-secondary,.firm-visual-secondary img{animation:none!important;transform:none!important}
+}
