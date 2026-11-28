@@ -30,7 +30,24 @@ window.addEventListener('DOMContentLoaded',()=>{
  if('ResizeObserver'in window)new ResizeObserver(scheduleMeasure).observe(document.querySelector('main'));if(document.fonts)document.fonts.ready.then(scheduleMeasure);window.addEventListener('orientationchange',scheduleMeasure,{passive:true});
  function setMenu(open,restoreFocus=false){menuOpen=open;toggle.setAttribute('aria-expanded',String(open));toggle.setAttribute('aria-label',open?'Close menu':'Open menu');menu.classList.toggle('open',open);shade.classList.toggle('open',open);nav.classList.toggle('menu-open',open);menu.inert=!open;$('main').inert=open;$('.footer').inert=open;$('.chapter-rail').inert=open;document.body.style.overflow=open?'hidden':'';if(open)menu.querySelector('a')?.focus({preventScroll:true});if(restoreFocus)toggle.focus({preventScroll:true});}
  toggle.addEventListener('click',()=>setMenu(!menuOpen));shade.addEventListener('click',()=>setMenu(false,true));window.addEventListener('keydown',e=>{if(e.key==='Escape'&&menuOpen)setMenu(false,true);if(e.key==='Tab'&&menuOpen){const items=[toggle,...menu.querySelectorAll('a')],i=items.indexOf(document.activeElement);if((e.shiftKey&&i===0)||(!e.shiftKey&&i===items.length-1)){e.preventDefault();items[e.shiftKey?items.length-1:0].focus();}}});
- $$('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const href=a.getAttribute('href'),target=document.getElementById(href.slice(1));if(!target)return;e.preventDefault();const wasMenuOpen=menuOpen;if(menuOpen)setMenu(false);if(a.dataset.area)$('#subject').value=a.dataset.area;const offset=innerWidth<=1000?Math.ceil(nav.getBoundingClientRect().bottom)+14:90;const y=href==='#home'||href==='#main'?0:Math.max(0,target.getBoundingClientRect().top+window.scrollY-offset);window.scrollTo({top:y,behavior:reduced.matches?'auto':'smooth'});history.replaceState(null,'',href);if(href==='#main'||wasMenuOpen){target.setAttribute('tabindex','-1');target.focus({preventScroll:true});}}));
+ function navigateTo(target,{updateHistory=false,focus=false,instant=false}={}){
+  if(!target)return;
+  const href='#'+target.id;
+  const offset=Math.ceil(nav.getBoundingClientRect().bottom)+14;
+  const y=(href==='#home'||href==='#main')?0:Math.max(0,target.getBoundingClientRect().top+window.scrollY-offset);
+  if(updateHistory&&location.hash!==href){try{history.pushState(null,'',href);}catch(error){/* scrolling remains available on restricted hosts */}}
+  if(focus){if(!target.hasAttribute('tabindex'))target.setAttribute('tabindex','-1');target.focus({preventScroll:true});}
+  window.scrollTo({top:y,behavior:instant||reduced.matches?'instant':'smooth'});
+ }
+ $$('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{
+  if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+  const target=document.getElementById(a.getAttribute('href').slice(1));if(!target)return;
+  e.preventDefault();
+  const wasMenuOpen=menuOpen;if(menuOpen)setMenu(false);
+  if(a.dataset.area)$('#subject').value=a.dataset.area;
+  navigateTo(target,{updateHistory:true,focus:wasMenuOpen||a.classList.contains('skip')||e.detail===0});
+ }));
+
  const services=$$('.service'), runningServices=new Map();
  const wantsOpen=item=>runningServices.has(item)?runningServices.get(item).open:item.open;
  function finishService(item,open){
@@ -79,7 +96,36 @@ window.addEventListener('DOMContentLoaded',()=>{
  });
  reduced.addEventListener('change',()=>{if(reduced.matches)for(const [item,state] of [...runningServices])finishService(item,state.open);});
 
- $('#year').textContent=new Date().getFullYear();$('#enquiry').addEventListener('submit',e=>{e.preventDefault();const d=new FormData(e.currentTarget);const subject=encodeURIComponent(String(d.get('subject')));const body=encodeURIComponent('Name: '+d.get('name')+'\nEmail: '+d.get('email')+'\n\n'+d.get('message'));e.currentTarget.querySelector('.form-status').textContent='Your email application should open with the message prepared. Review and send it there.';window.location.href='mailto:info@nmlaw.co.bw?subject='+subject+'&body='+body;});
+ // Direct fragment URLs open the relevant expertise panel before positioning it.
+ function restoreFragment(){
+  let id;try{id=decodeURIComponent(location.hash.slice(1));}catch(error){return;}
+  if(!id)return;
+  const target=document.getElementById(id);if(!target)return;
+  if(services.includes(target))services.forEach(item=>finishService(item,item===target));
+  navigateTo(target,{instant:true});
+ }
+ window.addEventListener('hashchange',restoreFragment);
+ if(location.hash){restoreFragment();window.addEventListener('load',restoreFragment,{once:true});}
+ $('#year').textContent=new Date().getFullYear();
+ const enquiry=$('#enquiry'),status=enquiry.querySelector('.form-status'),fallback=enquiry.querySelector('.enquiry-fallback'),copyText=enquiry.querySelector('.enquiry-copy-text'),retry=enquiry.querySelector('.retry-enquiry');
+ let prepared='';
+ enquiry.addEventListener('submit',e=>{
+  e.preventDefault();
+  if(!enquiry.reportValidity())return;
+  const d=new FormData(enquiry);
+  const subject=String(d.get('subject')).trim(),body='Name: '+String(d.get('name')).trim()+'\nEmail: '+String(d.get('email')).trim()+'\n\n'+String(d.get('message')).trim();
+  prepared='Subject: '+subject+'\n\n'+body;
+  const mail='mailto:info@nmlaw.co.bw?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
+  retry.href=mail;copyText.value=prepared;fallback.hidden=false;copyText.hidden=true;
+  status.textContent='Your enquiry is prepared. Review and send it in your email application. Nothing has been sent yet.';
+  window.location.href=mail;
+ });
+ enquiry.querySelector('.copy-enquiry').addEventListener('click',async()=>{
+  if(!prepared)return;
+  try{if(!navigator.clipboard?.writeText)throw new Error('Clipboard unavailable');await navigator.clipboard.writeText(prepared);status.textContent='Enquiry copied. Paste it into your email and send it to info@nmlaw.co.bw.';}
+  catch(error){copyText.hidden=false;copyText.focus();copyText.select();status.textContent='Select and copy your prepared enquiry below.';}
+ });
+
  // Start core functionality first. Text is always visible, with or without JS.
  measure();
  if(!reduced.matches&&'IntersectionObserver'in window){

@@ -1534,3 +1534,15 @@ body,.hero,.practice,.footer{background:#000000}
 @media(prefers-reduced-motion:reduce){
  .service,.service summary,.service .plus,.service[open] .service-content{transition:none!important;animation:none!important}
 }
+
+/* V43 — Functional controls and an honest mailto fallback. */
+.navlinks a,.navcta,.pill,.visual-controls button,.menu-toggle,.service summary,.direct-contact,.poster-end a,.backtop,.copy-enquiry,.retry-enquiry{touch-action:manipulation}
+.menu-shade:not(.open),.mobile-menu:not(.open){pointer-events:none}
+.enquiry-fallback[hidden],.enquiry-copy-text[hidden]{display:none!important}
+.enquiry-fallback{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:12px;font-size:12px;line-height:1.6;color:#ccc}
+.enquiry-fallback p{flex-basis:100%;margin:0}
+.enquiry-fallback a{text-decoration:underline;text-underline-offset:3px;color:#fff}
+.copy-enquiry,.retry-enquiry{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 12px;border:1px solid #ffffff55;background:transparent;color:#fff;font:inherit;cursor:pointer}
+.copy-enquiry:hover,.retry-enquiry:hover{background:#fff;color:#000}
+.enquiry-copy-text{width:100%;min-height:110px;resize:vertical;padding:10px;background:#101010;color:#fff;border:1px solid #ffffff55;font:inherit}
+:where(a,button,summary):focus-visible{outline:2px solid #fff;outline-offset:4px}
