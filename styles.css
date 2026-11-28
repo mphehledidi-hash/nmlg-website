@@ -428,3 +428,78 @@ html.lenis,html.lenis body{height:auto}
 html.lenis.lenis-smooth{scroll-behavior:auto!important}
 .mobile-menu{overscroll-behavior:contain}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}}
+
+/* V8 — OUR PEOPLE / editorial poster roster, inspired by the supplied reference. */
+.team.team-poster{--poster-bg:#080f19;--poster-blue:#b8ddf7;--poster-ink:#f7f9fc;--poster-line:#b8ddf7;display:block;padding:clamp(85px,9vw,145px) 0 clamp(50px,6vw,95px);background:var(--poster-bg);color:var(--poster-ink);overflow:hidden}
+.team-poster .poster-header{padding-inline:var(--pad)}
+.poster-kicker{display:flex;justify-content:space-between;align-items:center;gap:20px;padding-bottom:15px;color:var(--poster-blue);font-size:10px;font-weight:700;letter-spacing:.15em;border-bottom:1px solid #b8ddf74d;line-height:1.5}
+.poster-title{font-family:'Barlow Condensed','Arial Narrow',Impact,sans-serif;font-weight:800;line-height:.79;letter-spacing:-.045em;font-size:clamp(73px,17vw,300px);color:var(--poster-blue);margin:clamp(26px,3.4vw,60px) -.025em clamp(25px,3vw,50px);white-space:nowrap;text-align:center}
+.poster-sub{display:grid;grid-template-columns:1fr 1.7fr 1fr;gap:20px;align-items:start;padding:0 0 clamp(36px,5.5vw,90px);color:var(--poster-blue);font-size:9px;font-weight:700;letter-spacing:.12em;line-height:1.5}
+.poster-sub p{font-size:13px;font-weight:400;letter-spacing:0;line-height:1.65;color:#d5e3ef;text-align:center;max-width:390px;justify-self:center}
+.poster-sub>span:last-child{text-align:right}
+.poster-roster{display:grid;gap:clamp(23px,2.7vw,43px)}
+.poster-person{display:grid;grid-template-columns:minmax(0,23fr) minmax(0,27fr) minmax(0,50fr);grid-template-areas:"bio portrait word";min-height:clamp(225px,24vw,365px);border-top:2px solid var(--poster-line);border-bottom:2px solid var(--poster-line);position:relative;isolation:isolate}
+.poster-person.poster-reverse{grid-template-columns:minmax(0,45fr) minmax(0,29fr) minmax(0,26fr);grid-template-areas:"word portrait bio"}
+.poster-bio{grid-area:bio;display:flex;flex-direction:column;justify-content:center;align-items:flex-end;text-align:right;padding:25px clamp(15px,3vw,52px);gap:10px;min-width:0;position:relative}
+.poster-reverse .poster-bio{align-items:flex-start;text-align:left}
+.poster-num{font-size:10px;font-weight:600;letter-spacing:.16em;color:var(--poster-blue);margin-bottom:8px}
+.poster-bio h3{font-family:var(--sans);font-size:clamp(19px,2.25vw,39px);font-weight:700;line-height:1.02;letter-spacing:-.065em;text-transform:uppercase;overflow-wrap:normal}
+.poster-partner .poster-bio h3{font-size:clamp(18px,1.95vw,34px)}
+.poster-bio p{font-size:clamp(9px,.87vw,13px);line-height:1.45;font-weight:600;text-transform:uppercase;letter-spacing:.025em;color:var(--poster-blue);max-width:220px}
+.poster-portrait{grid-area:portrait;position:relative;display:grid;place-items:center;min-width:0;min-height:100%;background:var(--poster-blue);color:#17344c;isolation:isolate;overflow:visible;border-inline:1px solid var(--poster-line)}
+.poster-portrait:not(.has-photo)::before{content:'';position:absolute;inset:12px;border:1px solid #244f7340;pointer-events:none;z-index:-1}
+.poster-portrait:not(.has-photo)::after{content:'';position:absolute;inset:0;background:linear-gradient(125deg,transparent 49.8%,#244f7315 50%,transparent 50.2%);z-index:-1}
+.poster-initials{font-family:'Barlow Condensed','Arial Narrow',Impact,sans-serif;font-size:clamp(75px,11vw,170px);font-weight:700;line-height:1;letter-spacing:-.065em}
+.poster-portrait-no{position:absolute;bottom:13px;right:13px;font-size:9px;font-weight:700;letter-spacing:.12em;z-index:3;color:inherit}
+.poster-portrait.has-photo img{position:absolute;bottom:0;left:0;width:100%;height:calc(100% + 25px);object-fit:cover;object-position:38% 45%;filter:grayscale(1);border:0}
+.poster-portrait.has-photo::after{content:'';position:absolute;inset:65% 0 0;background:linear-gradient(transparent,#080f1970);pointer-events:none;z-index:2}
+.poster-portrait.has-photo .poster-portrait-no{color:white}
+.poster-word{grid-area:word;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;min-width:0;isolation:isolate}
+.poster-bigword{font-family:var(--sans);font-size:clamp(65px,10.6vw,178px);font-weight:700;line-height:.9;letter-spacing:-.095em;white-space:nowrap;color:#b8ddf71c;position:absolute;left:clamp(15px,3vw,50px);top:50%;transform:translateY(-50%);pointer-events:none;z-index:-1}
+.poster-reverse .poster-bigword{left:auto;right:clamp(15px,3vw,50px)}
+.poster-word-meta{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 clamp(17px,3vw,50px);color:var(--poster-blue);font-size:9px;font-weight:700;letter-spacing:.08em}
+.poster-end{margin:clamp(26px,4vw,60px) var(--pad) 0;display:flex;justify-content:space-between;align-items:center;gap:20px;color:var(--poster-blue);font-size:10px;letter-spacing:.12em;font-weight:700;line-height:1.5}
+.poster-end a{display:inline-flex;align-items:center;gap:22px;padding:13px 19px;background:var(--poster-blue);color:var(--poster-bg);transition:background .2s}
+.poster-end a:hover{background:white}
+.poster-end a>span{font-size:18px;line-height:1}
+@media(min-width:701px) and (prefers-reduced-motion:no-preference){
+ @supports (animation-timeline:view()){
+  .poster-person{view-timeline-name:--poster-row;view-timeline-axis:block}
+  .poster-bigword{animation:posterWordShift linear both;animation-timeline:--poster-row;animation-range:cover 0% cover 100%}
+  .poster-reverse .poster-bigword{animation-name:posterWordReverse}
+ }
+}
+@keyframes posterWordShift{from{transform:translate(20px,-50%)}to{transform:translate(-20px,-50%)}}
+@keyframes posterWordReverse{from{transform:translate(-20px,-50%)}to{transform:translate(20px,-50%)}}
+@media(max-width:1000px){
+ .poster-title{font-size:17.6vw}
+ .poster-person{grid-template-columns:minmax(0,27fr) minmax(0,30fr) minmax(0,43fr)}
+ .poster-person.poster-reverse{grid-template-columns:minmax(0,41fr) minmax(0,30fr) minmax(0,29fr)}
+ .poster-bio{padding-inline:16px}
+ .poster-word-meta{padding-inline:15px;gap:8px;font-size:8px}
+ .poster-word-meta>span:first-child{display:none}
+}
+@media(max-width:700px){
+ .team.team-poster{padding-top:72px;padding-bottom:46px}
+ .poster-kicker{font-size:8px;letter-spacing:.09em;gap:10px}
+ .poster-kicker>span:last-child{text-align:right;max-width:110px}
+ .poster-title{font-size:18.5vw;margin:25px -.02em 23px;letter-spacing:-.055em}
+ .poster-sub{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;padding-bottom:43px;font-size:8px}
+ .poster-sub p{order:3;text-align:left;flex-basis:100%;max-width:100%;font-size:12px}
+ .poster-roster{gap:23px}
+ .poster-person{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"bio portrait" "word word";min-height:0;border-width:1px}
+ .poster-person.poster-reverse{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"portrait bio" "word word"}
+ .poster-bio{padding:19px 14px;gap:8px;min-height:190px}
+ .poster-bio h3,.poster-partner .poster-bio h3{font-size:clamp(17px,5vw,30px);letter-spacing:-.045em}
+ .poster-bio p{font-size:9px}
+ .poster-num{font-size:9px;margin-bottom:3px}
+ .poster-portrait.has-photo img{height:calc(100% + 15px);object-position:35% 43%}
+ .poster-initials{font-size:clamp(73px,23vw,130px)}
+ .poster-word{min-height:72px;border-top:1px solid #b8ddf74d}
+ .poster-bigword,.poster-reverse .poster-bigword{font-size:clamp(52px,17vw,98px);left:15px;right:auto}
+ .poster-word-meta{padding-inline:17px;font-size:8px}
+ .poster-end{font-size:8px;gap:12px;align-items:flex-start}
+ .poster-end a{padding:12px;gap:10px;white-space:normal}
+}
+@media(max-width:360px){.poster-bio h3,.poster-partner .poster-bio h3{font-size:16px}.poster-bio{padding-inline:10px}.poster-title{font-size:18vw}}
+@media(prefers-reduced-motion:reduce){.poster-bigword{animation:none!important}.poster-end a{transition:none}}
