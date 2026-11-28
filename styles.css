@@ -983,3 +983,11 @@ html,body{overscroll-behavior-y:auto}
  .mock-photo .poster-portrait-no{display:none}
 }
 @media(prefers-reduced-motion:reduce){.nav-roll>span,.navlinks a::after{transition:none}}
+
+/* V17 — Home navigation and deliberate expertise heading break. */
+@media(min-width:1001px){
+ .navlinks{gap:clamp(6px,1.25vw,20px)}
+ .navlinks a{padding-inline:clamp(5px,.65vw,10px)}
+}
+.practice-head{margin-bottom:clamp(32px,3.2vw,48px)}
+@media(max-width:700px){.practice-head{margin-bottom:28px}}
