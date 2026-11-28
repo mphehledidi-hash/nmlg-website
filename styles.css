@@ -1276,3 +1276,52 @@ html,body{overscroll-behavior-y:auto}
 @media(prefers-reduced-motion:reduce){
  .heading-slide.slide-enter>.heading-motion,#hero-title.heading-slide.slide-enter>.heading-motion,.principle-animated.tile-enter>.principle-motion,.principle-animated.tile-enter::after,.poster-animated.row-enter .poster-bio,.poster-animated.row-enter .poster-credentials{animation:none!important}
 }
+
+/* V26 — Editorial typography: Cormorant Garamond / Manrope / Barlow Condensed.
+   One distinctive serif, one legible text family, one deliberate display accent. */
+:root{
+ --serif:'Cormorant Garamond',Georgia,'Times New Roman',serif;
+ --sans:'Manrope',Arial,sans-serif;
+ --condensed:'Barlow Condensed','Arial Narrow',Impact,sans-serif;
+}
+body{font-family:var(--sans);font-weight:400}
+.hero h1,.display{font-family:var(--serif);font-weight:500;letter-spacing:-.045em;line-height:.96}
+.hero h1{font-size:clamp(70px,10.1vw,168px);line-height:.94;letter-spacing:-.045em}
+.hero h1 em,.display em{font-family:var(--serif);font-weight:500;font-style:italic;letter-spacing:inherit}
+#hero-title .hero-line{padding-bottom:.025em}
+#hero-title .hero-line:last-child{padding-bottom:.10em}
+.about>.display{font-size:clamp(57px,7.75vw,120px);line-height:.96}
+.practice-head .display{font-size:clamp(52px,6.15vw,98px);line-height:.96}
+.manifesto .display{font-size:clamp(48px,6.3vw,102px);line-height:.99}
+.contact .display{font-size:clamp(52px,6.3vw,100px);line-height:.98}
+.principle h3{font-family:var(--serif);font-weight:600;font-size:clamp(32px,3.7vw,56px);letter-spacing:-.035em;line-height:1.04}
+.service h3{font-family:var(--serif);font-weight:600;font-size:clamp(27px,2.9vw,44px);line-height:1.08;letter-spacing:-.025em}
+.contact-form h3{font-family:var(--serif);font-weight:600;font-size:36px;line-height:1.06;letter-spacing:-.025em}
+.team.team-poster .poster-title{font-family:var(--condensed);font-weight:700;letter-spacing:.005em;line-height:.87}
+.poster-bio h3{font-family:var(--sans);font-weight:700;letter-spacing:-.045em;line-height:1.12}
+.poster-sub .people-intro{font-family:var(--serif);font-size:clamp(27px,3.5vw,49px);font-weight:500;letter-spacing:-.02em;line-height:1.17}
+.people-intro em{font-weight:500}
+.about-copy p:first-child{font-family:var(--sans);font-weight:500;letter-spacing:-.025em;line-height:1.65}
+.about-copy p+p,.practice-head p,.principle p,.service-content,.contact-intro,.contact-info p,.contact-info a,.form-note{font-family:var(--sans);font-weight:400;line-height:1.75}
+.poster-credentials li{font-weight:500;letter-spacing:-.01em;line-height:1.55}
+.navlinks a,.navcta,.pill,.eyebrow.section-label,.credentials-label,.poster-num,.poster-end,.contact-info h3{font-family:var(--sans);font-weight:700}
+.navlinks a{font-size:10px;letter-spacing:.075em}
+.eyebrow.section-label{letter-spacing:.18em;font-size:10px}
+.credentials-label{letter-spacing:.14em}
+.field>span{font-weight:600}
+@media(min-width:1001px) and (max-width:1250px){.navlinks a{font-size:9px;letter-spacing:.045em}}
+@media(max-width:700px){
+ .hero h1{font-size:clamp(38px,11.8vw,82px);line-height:.97;letter-spacing:-.045em}
+ .about>.display,.practice-head .display,.contact .display{font-size:clamp(44px,11.7vw,76px);line-height:.99}
+ .manifesto .display{font-size:clamp(42px,10.6vw,70px);line-height:1.01}
+ .principle h3{font-size:clamp(33px,8.4vw,49px)}
+ .service h3{font-size:clamp(23px,6vw,32px);line-height:1.1}
+ .team.team-poster .poster-title{font-size:clamp(45px,12.4vw,86px);letter-spacing:0}
+ .poster-sub .people-intro{font-size:clamp(25px,6.5vw,35px);line-height:1.22}
+ .poster-bio h3{font-size:clamp(16px,4.7vw,24px)}
+ .contact-form h3{font-size:34px}
+ .eyebrow.section-label{font-size:10px;letter-spacing:.14em}
+ .about-copy p:first-child{font-size:20px;line-height:1.6}
+ .field input,.field textarea{font-size:16px}
+}
+@media(max-width:359px){.hero h1{font-size:clamp(34px,11.3vw,41px)}.poster-bio h3{font-size:21px}}
