@@ -857,3 +857,60 @@ body{overflow-x:clip}
  .contact-grid{gap:29px}
 }
 @media(prefers-reduced-motion:reduce){.motion-v12 .hero-anim,.motion-v12 .v12-arrived{animation:none!important;opacity:1;translate:none}}
+
+/* V13 / Native motion and cohesive expertise section.
+   No wheel interception, no per-frame JS transforms, no sticky stages. */
+html{scroll-behavior:auto;scroll-padding-top:90px}
+html,body{overscroll-behavior-y:auto}
+.nav,.nav.scrolled{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.hero-photo,.manifesto-bg,.firm-visual-photo,.firm-visual-secondary,.firm-visual-secondary img,.hero-content,.hero-frame,.hero-orbit,.poster-bigword{will-change:auto;translate:none}
+.hero-photo{transform:none}
+.manifesto-bg,.firm-visual-photo,.firm-visual-secondary,.firm-visual-secondary img,.hero-content,.hero-frame,.hero-orbit{transform:none}
+.poster-bigword{transform:translate3d(0,-50%,0)}
+.hero-photo,.manifesto-bg{filter:none!important}
+.poster-portrait.has-photo img{filter:grayscale(1)}
+.practice{display:block;max-width:none}
+.practice-head{position:static;top:auto;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,.85fr) auto;align-items:end;gap:clamp(20px,3vw,45px);margin:0 0 32px}
+.practice-head .eyebrow{margin-bottom:18px}
+.practice-head .display{font-size:clamp(44px,5.2vw,86px);line-height:1.04}
+.practice-head p{margin:0;padding:0 0 6px;max-width:360px;line-height:1.65}
+.practice-chapter{margin:0;padding:0 0 4px 20px;border:0;border-left:1px solid #b8ddf743;display:flex;gap:12px;align-items:center;max-width:none}
+.chapter-number{font-size:clamp(46px,5vw,76px)}
+.chapter-label{padding:0;font-size:9px}
+.practice-list{width:100%}
+.practice-index{padding-bottom:12px}
+.service summary{grid-template-columns:48px minmax(0,1fr) 38px;gap:16px;padding-block:20px}
+.service h3{font-size:clamp(23px,2.65vw,40px)}
+.service-content{padding-left:64px;max-width:920px}
+.service[open]{margin-inline:0;padding-inline:0;background:#142331}
+.service[open] summary,.service[open] .service-content{padding-right:15px}
+.service[open] summary{padding-left:0}
+.principles{margin-top:26px}
+@media(max-width:1000px){
+ .practice-head{grid-template-columns:minmax(0,1fr) minmax(0,.7fr);gap:18px 25px}
+ .practice-chapter{display:none}
+ .practice-head .display{font-size:clamp(44px,5.8vw,72px)}
+}
+@media(max-width:700px){
+ .practice-head{display:block;margin-bottom:24px}
+ .practice-head .display{font-size:clamp(42px,10.5vw,68px)}
+ .practice-head p{margin-top:15px;max-width:none}
+ .practice-head .eyebrow{margin-bottom:14px}
+ .service summary{grid-template-columns:25px minmax(0,1fr) 30px;gap:9px;padding-block:18px}
+ .service h3{font-size:clamp(21px,5.8vw,29px)}
+ .service-content{padding-left:34px}
+ .principles{margin-top:0}
+}
+@supports (animation-timeline:view()) and (animation-range:cover 0% cover 100%){
+ @media(min-width:701px) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  .hero-stage{view-timeline-name:--v13-hero;view-timeline-axis:block}
+  .hero-photo{animation:v13HeroDepth linear both!important;animation-timeline:--v13-hero!important;animation-range:exit 0% exit 100%!important}
+  .firm-visual-main{view-timeline-name:--v13-firm;view-timeline-axis:block}
+  .firm-visual-photo{animation:v13PhotoDepth linear both!important;animation-timeline:--v13-firm!important;animation-range:cover 0% cover 100%!important}
+  .manifesto-stage{view-timeline-name:--v13-manifesto;view-timeline-axis:block}
+  .manifesto-bg{animation:v13PhotoDepth linear both!important;animation-timeline:--v13-manifesto!important;animation-range:cover 0% cover 100%!important}
+ }
+}
+@keyframes v13HeroDepth{from{transform:translate3d(0,0,0)}to{transform:translate3d(0,60px,0)}}
+@keyframes v13PhotoDepth{from{transform:translate3d(0,-28px,0)}to{transform:translate3d(0,28px,0)}}
+@media(prefers-reduced-motion:reduce){.hero-photo,.firm-visual-photo,.manifesto-bg{animation:none!important;transform:none!important}}
