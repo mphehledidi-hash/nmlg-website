@@ -41,7 +41,7 @@ window.addEventListener('DOMContentLoaded',()=>{
    const observer=new IntersectionObserver(entries=>{
     for(const entry of entries){if(entry.isIntersecting){entry.target.classList.add('v12-arrived');observer.unobserve(entry.target);}}
    },{threshold:0.01});
-   $$('.about-copy p,.principle h3,.practice-head p,.poster-bio h3,.contact-intro').forEach(el=>observer.observe(el));
+   $$('.about-copy p,.practice-head p,.poster-bio h3,.contact-intro').forEach(el=>observer.observe(el));
    // Observe the stationary outer heading and animate its child. Reset only after the heading fully exits.
    const headingObserver=new IntersectionObserver(entries=>{
     for(const entry of entries){
@@ -50,6 +50,13 @@ window.addEventListener('DOMContentLoaded',()=>{
     }
    },{threshold:[0,.01]});
    $$('.heading-slide').forEach(el=>headingObserver.observe(el));
+   const tileObserver=new IntersectionObserver(entries=>{
+    for(const entry of entries){
+     if(!entry.isIntersecting){entry.target.classList.remove('tile-enter');continue;}
+     if(entry.intersectionRatio>=.08&&!reduced.matches)entry.target.classList.add('tile-enter');
+    }
+   },{threshold:[0,.08]});
+   $$('.principle-animated').forEach(el=>tileObserver.observe(el));
    document.documentElement.classList.add('motion-v12');
   }catch(error){document.documentElement.classList.remove('motion-v12');console.warn('Optional text motion disabled.',error);}
  }
