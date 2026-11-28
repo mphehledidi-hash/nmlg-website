@@ -503,3 +503,85 @@ html.lenis.lenis-smooth{scroll-behavior:auto!important}
 }
 @media(max-width:360px){.poster-bio h3,.poster-partner .poster-bio h3{font-size:16px}.poster-bio{padding-inline:10px}.poster-title{font-size:18vw}}
 @media(prefers-reduced-motion:reduce){.poster-bigword{animation:none!important}.poster-end a{transition:none}}
+
+/* V9 — After Dark: graphite surfaces, cool blue accents, restrained portrait overlap. */
+:root{--sky:#b8ddf7;--blue:#b8ddf7;--night:#090d12;--graphite:#131a23;--slate:#1a2634;--accent-soft:#92bbdb;--text-soft:#c3ced9;--line:rgba(184,221,247,.23)}
+body{background:var(--night);color:#eef2f6}
+::selection{background:var(--sky);color:#090d12}
+.nav,.nav.scrolled{background:#0b1119f7;border-color:#b8ddf735}
+.navcta{background:transparent;color:var(--sky);border-color:#b8ddf780}
+.navcta:hover{background:var(--sky);color:#090d12;border-color:var(--sky)}
+.mobile-menu{background:#101822}
+.hero{background:#090d12}
+.hero-media{background:#131f2c}
+.hero-media:before{background:#080d15;opacity:.21}
+.hero-media:after{background:linear-gradient(90deg,#090d12 0%,#090d12bb 22%,#090d1235 62%),linear-gradient(0deg,#090d12dc,transparent 57%)}
+.hero:after{background:linear-gradient(90deg,#090d12 0%,#090d12 22%,#090d12c7 40%,#090d121a 72%,transparent 90%)}
+.hero h1{color:#f0f3f6}
+.hero h1 em{color:var(--sky)}
+.hero-frame{border-color:#b8ddf74a}
+.hero .pill.solid{background:var(--sky);color:#090d12;border-color:var(--sky)}
+.hero .pill.solid:hover{background:#e0edf7;border-color:#e0edf7}
+.about{background:var(--graphite);color:#edf2f7}
+.about .eyebrow,.about .display em{color:var(--sky)}
+.about-copy{border-color:#b8ddf744}
+.about-copy p:first-child{color:#e6edf5}
+.about-copy p+p{color:var(--text-soft)}
+.about-copy .pill{color:var(--sky);border-color:#b8ddf77a}
+.about-copy .pill:hover{background:var(--sky);color:#090d12}
+.firm-strip{background:#1c3043;color:var(--sky);border:1px solid #b8ddf733}
+.firm-strip svg{stroke:#b8ddf7;opacity:.19}
+.firm-strip p{color:#e6edf4}
+.firm-strip p em{color:var(--sky)}
+.firm-strip-left>span:last-child{color:#b8ddf7}
+.principles{border-color:#b8ddf733}
+.principle+.principle{border-color:#b8ddf733}
+.principle span{color:var(--accent-soft)}
+.principle h3{color:#eef2f6}
+.principle p{color:var(--text-soft)}
+.manifesto{background:#182432;color:#edf2f7}
+.manifesto .eyebrow,.manifesto .caption{color:var(--accent-soft)}
+.manifesto .display{color:#eef2f6}
+.manifesto .display em{color:var(--sky)}
+.manifesto-symbol{color:#b8ddf710}
+.manifesto-image{background:#090d12}
+.manifesto-bg{background:linear-gradient(0deg,#090d1260,#090d1225),url('assets/legal-library.webp') 42% center/cover no-repeat}
+.manifesto-image:after{border-color:#b8ddf738}
+.marquee{background:#101c28;color:var(--sky);border-top:1px solid #b8ddf73a;border-bottom:1px solid #b8ddf73a}
+.marquee b{color:#92bbdb}
+.practice{background:#0c121b}
+.practice-head p{color:var(--text-soft)}
+.service[open]{background:#182737;border-bottom-color:#b8ddf75c}
+.service summary:hover{background:#b8ddf709}
+.team.team-poster{--poster-bg:#090d12;--poster-blue:#b8ddf7;--poster-ink:#eef2f6;--poster-line:#b8ddf77a}
+.poster-title{color:var(--poster-blue)}
+.poster-portrait{background:#29455d;color:#b8ddf7;z-index:2}
+.poster-portrait:not(.has-photo)::before{border-color:#b8ddf73b}
+.poster-portrait:not(.has-photo)::after{background:linear-gradient(125deg,transparent 49.8%,#b8ddf719 50%,transparent 50.2%)}
+.poster-portrait-no{color:#cde6f8}
+.poster-person{border-top-width:1px;border-bottom-width:1px}
+.poster-portrait.has-photo img{--portrait-overlap:9px;height:calc(100% + var(--portrait-overlap));bottom:0;z-index:1;filter:grayscale(1)}
+.poster-portrait.has-photo::after{z-index:2}
+.poster-bigword{color:#b8ddf719}
+.poster-end a{background:transparent;border:1px solid #b8ddf77a;color:var(--sky)}
+.poster-end a:hover{background:var(--sky);color:#090d12}
+.contact{background:#131a23;color:#edf2f7}
+.contact .eyebrow,.contact .display em{color:var(--sky)}
+.contact-intro{color:var(--text-soft)}
+.direct-contact{background:transparent;border:1px solid #b8ddf77a;color:var(--sky)}
+.direct-contact:hover{background:var(--sky);color:#090d12}
+.contact-info{border-color:#b8ddf733}
+.contact-info h3{color:var(--accent-soft)}
+.contact-info p,.contact-info a{color:#dce5ee}
+.contact-info a:hover{color:var(--sky)}
+.contact-form{background:#0b1119;border-color:#b8ddf73d}
+.contact-form .pill{background:var(--sky);color:#090d12}
+.footer{background:#080c11;border-top-color:#b8ddf733}
+.skip{background:var(--sky);color:#090d12}
+@media(max-width:700px){
+ .hero-media:after{background:linear-gradient(90deg,#090d12dd,#090d1280),linear-gradient(0deg,#090d12ec,transparent 65%)}
+ .hero:after{background:linear-gradient(90deg,#090d124f,transparent)}
+ .principle+.principle{border-color:#b8ddf733}
+ .manifesto-bg{background-position:center}
+ .poster-portrait.has-photo img{--portrait-overlap:6px}
+}
