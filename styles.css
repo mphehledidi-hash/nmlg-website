@@ -1572,3 +1572,15 @@ body,.hero,.practice,.footer{background:#000000}
 @media(max-width:1000px){.contact-details-stage{--contact-details-travel:clamp(30px,6vw,64px)}}
 @media(max-width:700px){.contact-details-stage{--contact-details-travel:24px}.contact-details-stage.contact-enter>.contact-details-motion{animation-duration:.76s}}
 @media(prefers-reduced-motion:reduce){.contact-details-stage.contact-enter>.contact-details-motion{animation:none!important;transform:none;opacity:1}}
+
+/* V46 — Repeat existing viewport entrances in both scroll directions. */
+.hero.hero-replay .hero-anim{animation:v12HeroIn .85s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--hero-i,0)*65ms)}
+.repeat-text-enter{animation:v12TextIn .65s cubic-bezier(.22,.61,.36,1) both}
+@media(max-width:700px),(max-width:1000px) and (pointer:coarse){
+ .hero.hero-replay .hero-anim{animation:replayMobileCopy .58s cubic-bezier(.22,.61,.36,1) both;animation-delay:calc(var(--hero-i,0)*35ms)}
+ .repeat-text-enter{animation:replayMobileCopy .55s cubic-bezier(.22,.61,.36,1) both}
+}
+@keyframes replayMobileCopy{from{opacity:.86;translate:0 8px}to{opacity:1;translate:0 0}}
+@media(prefers-reduced-motion:reduce){
+ .hero.hero-replay .hero-anim,.repeat-text-enter{animation:none!important;opacity:1;translate:none}
+}
