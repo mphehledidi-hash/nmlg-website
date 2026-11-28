@@ -1546,3 +1546,17 @@ body,.hero,.practice,.footer{background:#000000}
 .copy-enquiry:hover,.retry-enquiry:hover{background:#fff;color:#000}
 .enquiry-copy-text{width:100%;min-height:110px;resize:vertical;padding:10px;background:#101010;color:#fff;border:1px solid #ffffff55;font:inherit}
 :where(a,button,summary):focus-visible{outline:2px solid #fff;outline-offset:4px}
+
+/* V44 — The entire contact card slides in from the right, including its shadow.
+   Observe the stationary wrapper, not the moving form. */
+.contact-form-stage{min-width:0;align-self:end;--contact-travel:clamp(54px,9vw,130px)}
+.contact-form-stage .contact-form{width:100%;min-width:0}
+.contact-form-stage.contact-enter>.contact-form{animation:contactCardEnter 1.05s cubic-bezier(.22,1,.36,1) both}
+@keyframes contactCardEnter{
+ from{transform:translate3d(var(--contact-travel),0,0);opacity:.65}
+ to{transform:translate3d(0,0,0);opacity:1}
+}
+.contact-form-stage:focus-within>.contact-form{animation:none;transform:none;opacity:1}
+@media(max-width:1000px){.contact-form-stage{align-self:start;--contact-travel:clamp(30px,6vw,64px)}}
+@media(max-width:700px){.contact-form-stage{--contact-travel:24px}.contact-form-stage.contact-enter>.contact-form{animation-duration:.76s}}
+@media(prefers-reduced-motion:reduce){.contact-form-stage.contact-enter>.contact-form{animation:none!important;transform:none;opacity:1}}
