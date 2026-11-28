@@ -1488,3 +1488,15 @@ body,.hero,.practice,.footer{background:#000000}
 
 /* V35 — Deeper black-green, preserving the V34 section shadows and roster composition. */
 :root{--graphite:#010503;--slate:#010704;--roster-green:#020904;--roster-deep:#010503}
+
+/* V36 — Larger, more legible navigation typography. */
+.navlinks a{font-size:14px;letter-spacing:.055em}
+.navcta{font-size:13px;letter-spacing:.055em}
+.nav-roll{height:1.4em;line-height:1.4em}
+.mobile-menu a{font-size:19px;letter-spacing:.06em}
+@media(min-width:1001px) and (max-width:1250px){
+ .navlinks{gap:7px}
+ .navlinks a{font-size:12px;letter-spacing:.035em;padding-inline:5px}
+ .navcta{font-size:12px;letter-spacing:.035em;padding-inline:12px}
+}
+@media(max-width:359px){.mobile-menu a{font-size:17px}}
