@@ -421,3 +421,10 @@ body{background:var(--paper)}
  .footer-statement>span:last-child{font-size:90px}
 }
 @media(prefers-reduced-motion:reduce){.partner-portrait img,.direct-contact{transition:none}.person:hover img{transform:none}}
+
+/* V7 — Locomotive Scroll: one full-page scroll controller; native fallback. */
+html{scroll-behavior:auto}
+html.lenis,html.lenis body{height:auto}
+html.lenis.lenis-smooth{scroll-behavior:auto!important}
+.mobile-menu{overscroll-behavior:contain}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}}
