@@ -1512,3 +1512,8 @@ body,.hero,.practice,.footer{background:#000000}
 
 /* V38 — Borderless contact form; preserve the layered shadow and field outlines. */
 .contact-form{border-color:transparent}
+
+/* V39 — Open text-only contact link in the navigation. */
+.nav .navcta{border:1px solid transparent;border-radius:0;background:transparent;box-shadow:none;color:#fff}
+.nav .navcta:hover{border-color:transparent;background:transparent;color:#ccc}
+.nav .navcta:focus-visible{outline:1px solid #fff;outline-offset:4px}
