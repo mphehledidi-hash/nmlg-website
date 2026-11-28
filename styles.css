@@ -1663,3 +1663,6 @@ body,.hero,.practice,.footer{background:#000000}
 .visual-prev:hover .arrow-icon{transform:translateX(-2px)}
 .visual-next:hover .arrow-icon{transform:translateX(2px)}
 @media(prefers-reduced-motion:reduce){.arrow-icon{transition:none!important;transform:none!important}}
+
+/* V50 — Discreet, centred creator credit on the final footer row. */
+.footer>.footer-credit{grid-column:1/-1;order:99;justify-self:stretch;align-self:end;text-align:center;width:100%;margin:12px 0 0;padding:0;font-family:var(--sans);font-size:10px;font-weight:400;line-height:1.5;letter-spacing:.04em;text-transform:none;color:#b3b3b3}
