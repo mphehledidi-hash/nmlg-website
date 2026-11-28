@@ -1,9 +1,9 @@
 window.addEventListener('DOMContentLoaded',()=>{
  const $=(s)=>document.querySelector(s), $$=(s)=>Array.from(document.querySelectorAll(s));
- const nav=$('.nav'), progress=$('.progress'), menu=$('.mobile-menu'), toggle=$('.menu-toggle'), shade=$('.menu-shade'), navlinks=$('.navlinks'), indicator=$('.nav-indicator'), links=$$('.navlinks a');
+ const nav=$('.nav'), progress=$('.progress'), menu=$('.mobile-menu'), toggle=$('.menu-toggle'), shade=$('.menu-shade'), links=$$('.navlinks a');
  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
  document.documentElement.dataset.scrollEngine='native';
- let menuOpen=false, active='', hoverLink=null, sections=[], maxScroll=0, vh=innerHeight, lastY=-1, frame=0, measureFrame=0, navMetrics=new Map(), navScrolled=null, galleryIndex=0;
+ let menuOpen=false, active='', sections=[], maxScroll=0, vh=innerHeight, lastY=-1, frame=0, measureFrame=0, navScrolled=null, galleryIndex=0;
  const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
 
 
@@ -19,9 +19,8 @@ window.addEventListener('DOMContentLoaded',()=>{
  $('.visual-prev')?.addEventListener('click',()=>setGallery(galleryIndex-1,true));
  $('.visual-next')?.addEventListener('click',()=>setGallery(galleryIndex+1,true));
 
- function movePill(){const a=hoverLink||links.find(el=>el.getAttribute('href')===active), m=navMetrics.get(a);links.forEach(el=>el.classList.toggle('pill-lit',el===a&&!!m));indicator.classList.toggle('visible',!!m);if(m){indicator.style.width=m.w+'px';indicator.style.transform=`translate3d(${m.x}px,0,0)`;}}
- function mark(id){if(id===active)return;active=id;[...links,...$$('.mobile-menu a'),...$$('.chapter-rail a')].forEach(a=>{if(a.getAttribute('href')===id)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');});movePill();}
- function measure(){measureFrame=0;vh=innerHeight;const y=scrollY;maxScroll=Math.max(0,document.documentElement.scrollHeight-vh);sections=['home','about','practice','people','contact'].map(id=>({id:'#'+id,top:id==='home'?0:$('#'+id).getBoundingClientRect().top+y}));navMetrics=new Map(links.filter(a=>a.offsetWidth>0).map(a=>[a,{x:a.offsetLeft,w:a.offsetWidth}]));movePill();lastY=-1;schedule();}
+ function mark(id){if(id===active)return;active=id;[...links,...$$('.mobile-menu a'),...$$('.chapter-rail a')].forEach(a=>{if(a.getAttribute('href')===id)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');});}
+ function measure(){measureFrame=0;vh=innerHeight;const y=scrollY;maxScroll=Math.max(0,document.documentElement.scrollHeight-vh);sections=['home','about','practice','people','contact'].map(id=>({id:'#'+id,top:id==='home'?0:$('#'+id).getBoundingClientRect().top+y}));lastY=-1;schedule();}
  function scheduleMeasure(){if(!measureFrame)measureFrame=requestAnimationFrame(measure);}
  function render(){frame=0;const y=scrollY;if(y===lastY)return;lastY=y;const scrolled=y>45;if(scrolled!==navScrolled){nav.classList.toggle('scrolled',scrolled);navScrolled=scrolled;}progress.style.transform=`scaleX(${maxScroll?clamp(y/maxScroll,0,1):0})`;let id='#home';for(const s of sections){if(y+vh*.32>=s.top)id=s.id;}if(maxScroll>0&&y>=maxScroll-4)id='#contact';mark(id);
  }
@@ -29,7 +28,6 @@ window.addEventListener('DOMContentLoaded',()=>{
  window.addEventListener('scroll',schedule,{passive:true});window.addEventListener('resize',()=>{if(innerWidth>1000&&menuOpen)setMenu(false);scheduleMeasure();},{passive:true});
  reduced.addEventListener('change',()=>{if(reduced.matches)document.documentElement.classList.remove('motion-v12');scheduleMeasure();});
  if('ResizeObserver'in window)new ResizeObserver(scheduleMeasure).observe(document.querySelector('main'));if(document.fonts)document.fonts.ready.then(scheduleMeasure);
- links.forEach(a=>{a.addEventListener('pointerenter',()=>{hoverLink=a;movePill();});a.addEventListener('focus',()=>{hoverLink=a;movePill();});a.addEventListener('blur',()=>{hoverLink=null;movePill();});});navlinks.addEventListener('pointerleave',()=>{hoverLink=null;movePill();});
  function setMenu(open,restoreFocus=false){menuOpen=open;toggle.setAttribute('aria-expanded',String(open));toggle.setAttribute('aria-label',open?'Close menu':'Open menu');menu.classList.toggle('open',open);shade.classList.toggle('open',open);menu.inert=!open;$('main').inert=open;$('.footer').inert=open;$('.chapter-rail').inert=open;document.body.style.overflow=open?'hidden':'';if(open)menu.querySelector('a')?.focus({preventScroll:true});if(restoreFocus)toggle.focus({preventScroll:true});}
  toggle.addEventListener('click',()=>setMenu(!menuOpen));shade.addEventListener('click',()=>setMenu(false,true));window.addEventListener('keydown',e=>{if(e.key==='Escape'&&menuOpen)setMenu(false,true);if(e.key==='Tab'&&menuOpen){const items=[toggle,...menu.querySelectorAll('a')],i=items.indexOf(document.activeElement);if((e.shiftKey&&i===0)||(!e.shiftKey&&i===items.length-1)){e.preventDefault();items[e.shiftKey?items.length-1:0].focus();}}});
  $$('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const href=a.getAttribute('href'),target=document.getElementById(href.slice(1));if(!target)return;e.preventDefault();if(menuOpen)setMenu(false);if(a.dataset.area)$('#subject').value=a.dataset.area;const y=href==='#home'||href==='#main'?0:Math.max(0,target.getBoundingClientRect().top+window.scrollY-90);window.scrollTo({top:y,behavior:reduced.matches?'auto':'smooth'});history.replaceState(null,'',href);if(href==='#main'){target.setAttribute('tabindex','-1');target.focus({preventScroll:true});}}));
@@ -41,9 +39,17 @@ window.addEventListener('DOMContentLoaded',()=>{
   try{
    $$('.hero-anim').forEach((el,i)=>el.style.setProperty('--hero-i',i));
    const observer=new IntersectionObserver(entries=>{
-    for(const entry of entries){if(entry.isIntersecting){entry.target.classList.add(entry.target.classList.contains('heading-slide')?'slide-enter':'v12-arrived');observer.unobserve(entry.target);}}
+    for(const entry of entries){if(entry.isIntersecting){entry.target.classList.add('v12-arrived');observer.unobserve(entry.target);}}
    },{threshold:0.01});
-   $$('.heading-slide,.about-copy p,.principle h3,.practice-head p,.poster-bio h3,.contact-intro').forEach(el=>observer.observe(el));
+   $$('.about-copy p,.principle h3,.practice-head p,.poster-bio h3,.contact-intro').forEach(el=>observer.observe(el));
+   // Observe the stationary outer heading and animate its child. Reset only after the heading fully exits.
+   const headingObserver=new IntersectionObserver(entries=>{
+    for(const entry of entries){
+     if(!entry.isIntersecting){entry.target.classList.remove('slide-enter');continue;}
+     if(entry.intersectionRatio>=.01&&!reduced.matches)entry.target.classList.add('slide-enter');
+    }
+   },{threshold:[0,.01]});
+   $$('.heading-slide').forEach(el=>headingObserver.observe(el));
    document.documentElement.classList.add('motion-v12');
   }catch(error){document.documentElement.classList.remove('motion-v12');console.warn('Optional text motion disabled.',error);}
  }
