@@ -782,3 +782,78 @@ body{overflow-x:clip}
  .motion-ready .hero h1 .hero-anim{animation:none!important}
  .visual-slide{transition:none}
 }
+
+/* V12 / Layout repair: content never depends on an animation to be visible. */
+.hero-stage,.manifesto-stage{height:auto!important}
+.hero{position:relative;top:auto;height:auto;min-height:100svh}
+.manifesto{position:relative;top:auto;height:auto;min-height:clamp(390px,47vw,640px)}
+.section-pad{padding-block:clamp(55px,5.8vw,94px)}
+.about{padding-bottom:clamp(55px,5.8vw,94px);row-gap:0;align-items:start}
+.about>.eyebrow{margin-bottom:24px}
+.about>.display{font-size:clamp(52px,7vw,112px);align-self:start}
+.about-copy{padding-top:18px}
+.about-copy p+p{margin-top:16px}
+.about-copy .pill{margin-top:23px}
+.firm-visual{margin-top:clamp(28px,3.5vw,55px);min-height:0;grid-template-rows:auto auto;gap:clamp(12px,1.7vw,24px);align-items:end}
+.firm-visual-main{aspect-ratio:1.75}
+.firm-visual-secondary{aspect-ratio:1.35;margin-bottom:clamp(8px,1.7vw,24px)}
+.firm-visual-caption{padding-top:9px}
+.firm-strip{grid-template-columns:1fr 1fr;min-height:110px;margin-top:24px;padding:20px clamp(18px,3vw,40px)}
+.firm-strip-num{font-size:clamp(58px,6vw,96px)}
+.principles{margin-top:25px}
+.principle,.principle+.principle{padding-top:18px;padding-bottom:23px}
+.principle h3{margin-top:15px;margin-bottom:8px}
+.manifesto-inner{padding:clamp(48px,6vw,95px) 25px clamp(48px,6vw,95px) var(--pad)}
+.manifesto .eyebrow{margin-bottom:20px}
+.manifesto .caption{margin-top:22px}
+.practice{gap:clamp(30px,5vw,75px)}
+.practice-head{position:sticky;top:110px}
+.practice-head .display{font-size:clamp(45px,5.7vw,92px)}
+.practice-head p{margin-top:18px}
+.practice-chapter{margin-top:26px;padding-top:17px}
+.service summary{padding-block:22px}
+.service[open]{background:#14283b}
+.service-content{padding-bottom:21px}
+.service[open] .service-content{animation:none}
+.team.team-poster{padding-top:clamp(60px,6.5vw,105px);padding-bottom:clamp(40px,5vw,75px)}
+.poster-sub{padding-bottom:clamp(26px,3.3vw,48px)}
+.poster-title{margin-top:clamp(20px,2.5vw,38px);margin-bottom:clamp(20px,2.5vw,38px)}
+.poster-person{min-height:clamp(205px,19vw,300px)}
+.contact-grid{gap:clamp(30px,5vw,80px)}
+.contact-form{padding:clamp(25px,3.4vw,50px)}
+.contact-intro{margin-bottom:19px}
+.direct-contact{margin-bottom:22px}
+.footer-statement{padding-top:clamp(24px,3vw,48px)}
+/* Defensive overrides also protect against a stale motion-ready class. */
+.motion-ready .reveal,.motion-ready .reveal:not(.revealed){opacity:1!important;transform:none}
+.motion-ready .kinetic-title .kinetic-line,.motion-ready .kinetic-title:not(.kinetic-in) .kinetic-line{opacity:1!important;transform:none}
+.motion-ready .poster-person .poster-bio h3,.motion-ready .poster-person .poster-bio p{opacity:1!important;transform:none}
+.reveal,.poster-bio h3,.poster-bio p,.display,.poster-title{visibility:visible}
+.hero-content,.manifesto-inner{opacity:1}
+.motion-v12 .hero-anim{animation:v12HeroIn .85s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--hero-i,0)*65ms)}
+@keyframes v12HeroIn{from{opacity:.75;translate:0 20px}to{opacity:1;translate:0 0}}
+.motion-v12 .v12-arrived{animation:v12TextIn .6s cubic-bezier(.2,.7,.2,1) both}
+@keyframes v12TextIn{from{opacity:.8;translate:0 12px}to{opacity:1;translate:0 0}}
+@media(max-width:700px){
+ .section-pad{padding-block:48px}
+ .about{row-gap:18px}
+ .about>.eyebrow{margin-bottom:0}
+ .about>.display{font-size:clamp(43px,11vw,73px)}
+ .about-copy{margin-top:0;padding-top:18px}
+ .firm-visual{margin-top:6px;gap:10px}
+ .firm-visual-main,.firm-visual-secondary{aspect-ratio:4/4.6}
+ .firm-visual-secondary{margin-bottom:10px}
+ .firm-strip{grid-template-columns:1fr;gap:15px;margin-top:0}
+ .principles{margin-top:0}
+ .manifesto{min-height:0}
+ .manifesto-inner{min-height:0;padding:45px var(--pad)}
+ .manifesto-image{min-height:0;aspect-ratio:4/2.8}
+ .practice-head{position:static;margin-bottom:25px}
+ .practice-head .display{font-size:clamp(42px,10.5vw,72px)}
+ .service summary{padding-block:18px}
+ .poster-person{min-height:0}
+ .team.team-poster{padding-top:50px;padding-bottom:36px}
+ .poster-sub{padding-bottom:28px}
+ .contact-grid{gap:29px}
+}
+@media(prefers-reduced-motion:reduce){.motion-v12 .hero-anim,.motion-v12 .v12-arrived{animation:none!important;opacity:1;translate:none}}
