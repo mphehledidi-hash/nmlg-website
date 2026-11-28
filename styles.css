@@ -1640,3 +1640,8 @@ body,.hero,.practice,.footer{background:#000000}
 }
 @media(max-height:540px) and (max-width:1000px){.mobile-menu{padding:14px 18px}.mobile-menu a{min-height:48px;font-size:28px}.mobile-menu-kicker{margin-bottom:6px;padding-bottom:8px}.mobile-menu-footer{margin-top:12px}}
 @media(prefers-reduced-motion:reduce){.nav .menu-toggle,.nav .menu-toggle span,.mobile-menu,.mobile-menu a,.mobile-menu-footer,.menu-shade{transition:none!important;transition-delay:0s!important}}
+
+/* V48 — Minimal, borderless mobile menu control. Retain MENU/CLOSE and icon morph. */
+@media(max-width:1000px){
+ .nav .menu-toggle,.nav .menu-toggle[aria-expanded=true],.nav .menu-toggle:active{border-color:transparent;border-radius:0;background:transparent;box-shadow:none}
+}
