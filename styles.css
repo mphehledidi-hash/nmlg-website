@@ -1560,3 +1560,15 @@ body,.hero,.practice,.footer{background:#000000}
 @media(max-width:1000px){.contact-form-stage{align-self:start;--contact-travel:clamp(30px,6vw,64px)}}
 @media(max-width:700px){.contact-form-stage{--contact-travel:24px}.contact-form-stage.contact-enter>.contact-form{animation-duration:.76s}}
 @media(prefers-reduced-motion:reduce){.contact-form-stage.contact-enter>.contact-form{animation:none!important;transform:none;opacity:1}}
+
+/* V45 — Contact information moves as a single composition from the left. */
+.contact-details-stage{min-width:0;--contact-details-travel:clamp(54px,9vw,130px)}
+.contact-details-stage.contact-enter>.contact-details-motion{animation:contactDetailsEnter 1.05s cubic-bezier(.22,1,.36,1) both}
+@keyframes contactDetailsEnter{
+ from{transform:translate3d(calc(-1 * var(--contact-details-travel)),0,0);opacity:.65}
+ to{transform:translate3d(0,0,0);opacity:1}
+}
+.contact-details-stage:focus-within>.contact-details-motion{animation:none;transform:none;opacity:1}
+@media(max-width:1000px){.contact-details-stage{--contact-details-travel:clamp(30px,6vw,64px)}}
+@media(max-width:700px){.contact-details-stage{--contact-details-travel:24px}.contact-details-stage.contact-enter>.contact-details-motion{animation-duration:.76s}}
+@media(prefers-reduced-motion:reduce){.contact-details-stage.contact-enter>.contact-details-motion{animation:none!important;transform:none;opacity:1}}

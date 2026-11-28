@@ -134,7 +134,7 @@ window.addEventListener('DOMContentLoaded',()=>{
    const observer=new IntersectionObserver(entries=>{
     for(const entry of entries){if(entry.isIntersecting){entry.target.classList.add('v12-arrived');observer.unobserve(entry.target);}}
    },{threshold:0.01});
-   $$('.about-copy p,.practice-head p,.contact-intro').forEach(el=>observer.observe(el));
+   $('.about-copy p,.practice-head p').forEach(el=>observer.observe(el));
    // Use a single observer on touch screens. Trigger slightly before entering
    // the visible area; reset only once safely outside it, preventing edge flicker.
    const mobileMotion=matchMedia('(max-width:700px), (max-width:1000px) and (pointer:coarse)').matches;
@@ -171,16 +171,16 @@ window.addEventListener('DOMContentLoaded',()=>{
     },{threshold:[0,.12]});
     $$('.poster-animated').forEach(el=>peopleObserver.observe(el));
    }
-   const contactStage=$('.contact-form-stage');
-   if(contactStage){
+   const contactStages=$('.contact-form-stage,.contact-details-stage');
+   if(contactStages.length){
     const contactObserver=new IntersectionObserver(entries=>{
      for(const entry of entries){
       if(!entry.isIntersecting){entry.target.classList.remove('contact-enter');continue;}
       if(!reduced.matches&&!entry.target.contains(document.activeElement))entry.target.classList.add('contact-enter');
      }
     },{threshold:0,rootMargin:mobileMotion?'28px 0px 28px 0px':'0px'});
-    contactObserver.observe(contactStage);
-    reduced.addEventListener('change',()=>{if(reduced.matches)contactStage.classList.remove('contact-enter');});
+    contactStages.forEach(stage=>contactObserver.observe(stage));
+    reduced.addEventListener('change',()=>{if(reduced.matches)contactStages.forEach(stage=>stage.classList.remove('contact-enter'));});
    }
    document.documentElement.classList.add('motion-v12');
   }catch(error){document.documentElement.classList.remove('motion-v12');console.warn('Optional text motion disabled.',error);}
