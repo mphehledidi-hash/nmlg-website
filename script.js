@@ -31,7 +31,54 @@ window.addEventListener('DOMContentLoaded',()=>{
  function setMenu(open,restoreFocus=false){menuOpen=open;toggle.setAttribute('aria-expanded',String(open));toggle.setAttribute('aria-label',open?'Close menu':'Open menu');menu.classList.toggle('open',open);shade.classList.toggle('open',open);nav.classList.toggle('menu-open',open);menu.inert=!open;$('main').inert=open;$('.footer').inert=open;$('.chapter-rail').inert=open;document.body.style.overflow=open?'hidden':'';if(open)menu.querySelector('a')?.focus({preventScroll:true});if(restoreFocus)toggle.focus({preventScroll:true});}
  toggle.addEventListener('click',()=>setMenu(!menuOpen));shade.addEventListener('click',()=>setMenu(false,true));window.addEventListener('keydown',e=>{if(e.key==='Escape'&&menuOpen)setMenu(false,true);if(e.key==='Tab'&&menuOpen){const items=[toggle,...menu.querySelectorAll('a')],i=items.indexOf(document.activeElement);if((e.shiftKey&&i===0)||(!e.shiftKey&&i===items.length-1)){e.preventDefault();items[e.shiftKey?items.length-1:0].focus();}}});
  $$('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const href=a.getAttribute('href'),target=document.getElementById(href.slice(1));if(!target)return;e.preventDefault();const wasMenuOpen=menuOpen;if(menuOpen)setMenu(false);if(a.dataset.area)$('#subject').value=a.dataset.area;const offset=innerWidth<=1000?Math.ceil(nav.getBoundingClientRect().bottom)+14:90;const y=href==='#home'||href==='#main'?0:Math.max(0,target.getBoundingClientRect().top+window.scrollY-offset);window.scrollTo({top:y,behavior:reduced.matches?'auto':'smooth'});history.replaceState(null,'',href);if(href==='#main'||wasMenuOpen){target.setAttribute('tabindex','-1');target.focus({preventScroll:true});}}));
- const services=$$('.service'); services.forEach(item=>item.addEventListener('toggle',()=>{if(item.open){services.forEach(other=>{if(other!==item&&other.open)other.open=false;});}scheduleMeasure();}));
+ const services=$$('.service'), runningServices=new Map();
+ const wantsOpen=item=>runningServices.has(item)?runningServices.get(item).open:item.open;
+ function finishService(item,open){
+  const current=runningServices.get(item);
+  if(current){current.animation.onfinish=null;current.animation.cancel();runningServices.delete(item);}
+  item.open=open;item.style.removeProperty('height');item.style.removeProperty('overflow');
+  delete item.dataset.opening;delete item.dataset.closing;
+  const content=item.querySelector('.service-content');if(content)content.inert=false;
+  scheduleMeasure();
+ }
+ function animateService(item,open){
+  if(wantsOpen(item)===open)return;
+  const summary=item.querySelector('summary'), content=item.querySelector('.service-content');
+  if(!open&&content?.contains(document.activeElement))summary.focus({preventScroll:true});
+  if(reduced.matches||typeof item.animate!=='function'){finishService(item,open);return;}
+  const from=item.getBoundingClientRect().height;
+  const previous=runningServices.get(item);
+  if(previous){previous.animation.onfinish=null;previous.animation.cancel();runningServices.delete(item);}
+  item.style.removeProperty('height');item.style.overflow='hidden';
+  item.open=true;
+  delete item.dataset.opening;delete item.dataset.closing;
+  if(open){item.dataset.opening='';if(content)content.inert=false;}
+  else{item.dataset.closing='';if(content)content.inert=true;}
+  const style=getComputedStyle(item), px=k=>parseFloat(style[k])||0;
+  const to=open?item.getBoundingClientRect().height:summary.getBoundingClientRect().height+px('paddingTop')+px('paddingBottom')+px('borderTopWidth')+px('borderBottomWidth');
+  if(Math.abs(from-to)<1){finishService(item,open);return;}
+  const duration=matchMedia('(max-width:700px)').matches?340:440;
+  const animation=item.animate([{height:from+'px'},{height:to+'px'}],{duration,easing:'cubic-bezier(.25,.65,.3,1)',fill:'both'});
+  const entry={open,animation};runningServices.set(item,entry);
+  animation.onfinish=()=>{if(runningServices.get(item)===entry)finishService(item,open);};
+ }
+ services.forEach(item=>{
+  const summary=item.querySelector('summary');
+  summary.addEventListener('click',e=>{
+   if(e.defaultPrevented||e.button!==0)return;
+   e.preventDefault();
+   const open=!wantsOpen(item);
+   if(open)services.forEach(other=>{if(other!==item&&wantsOpen(other))animateService(other,false);});
+   animateService(item,open);
+  });
+  item.addEventListener('toggle',()=>{
+   // Honour native/programmatic expansion too, without interfering with our own animation.
+   if(item.open&&!runningServices.has(item))services.forEach(other=>{if(other!==item&&wantsOpen(other))animateService(other,false);});
+   scheduleMeasure();
+  });
+ });
+ reduced.addEventListener('change',()=>{if(reduced.matches)for(const [item,state] of [...runningServices])finishService(item,state.open);});
+
  $('#year').textContent=new Date().getFullYear();$('#enquiry').addEventListener('submit',e=>{e.preventDefault();const d=new FormData(e.currentTarget);const subject=encodeURIComponent(String(d.get('subject')));const body=encodeURIComponent('Name: '+d.get('name')+'\nEmail: '+d.get('email')+'\n\n'+d.get('message'));e.currentTarget.querySelector('.form-status').textContent='Your email application should open with the message prepared. Review and send it there.';window.location.href='mailto:info@nmlaw.co.bw?subject='+subject+'&body='+body;});
  // Start core functionality first. Text is always visible, with or without JS.
  measure();

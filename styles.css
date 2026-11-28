@@ -1517,3 +1517,20 @@ body,.hero,.practice,.footer{background:#000000}
 .nav .navcta{border:1px solid transparent;border-radius:0;background:transparent;box-shadow:none;color:#fff}
 .nav .navcta:hover{border-color:transparent;background:transparent;color:#ccc}
 .nav .navcta:focus-visible{outline:1px solid #fff;outline-offset:4px}
+
+/* V40 — Fluid practice accordion with stable header geometry.
+   Native details semantics; height animation only during direct interaction. */
+.service{box-sizing:border-box;margin-inline:0;padding-inline:0;transition:background-color .4s ease,border-color .4s ease;overflow-anchor:none}
+.service[open]{margin-inline:0;padding-inline:0}
+.service summary,.service[open] summary{padding-right:15px;padding-left:0;transition:background-color .28s ease,color .28s ease}
+.service .plus{transition:transform .4s cubic-bezier(.22,.61,.36,1),background-color .35s ease,color .35s ease,border-color .35s ease}
+.service[open] .service-content{animation:none;transition:opacity .22s ease,transform .32s cubic-bezier(.22,.61,.36,1)}
+.service[data-closing] .service-content{opacity:0;transform:translateY(-5px);pointer-events:none}
+.service[data-closing]{background-color:transparent;border-bottom-color:#ffffff34}
+.service[data-closing] .plus{transform:rotate(0deg);background:transparent;color:#fff}
+.service[data-opening] .service-content{animation:accordionCopyIn .38s cubic-bezier(.22,.61,.36,1) both}
+@keyframes accordionCopyIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:700px){.service summary,.service[open] summary{padding-right:5px}}
+@media(prefers-reduced-motion:reduce){
+ .service,.service summary,.service .plus,.service[open] .service-content{transition:none!important;animation:none!important}
+}
