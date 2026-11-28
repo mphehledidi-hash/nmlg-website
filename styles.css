@@ -1014,3 +1014,37 @@ html,body{overscroll-behavior-y:auto}
  .principle-animated.tile-enter::after{animation-delay:0ms}
 }
 @media(prefers-reduced-motion:reduce){.principle-animated.tile-enter>.principle-motion,.principle-animated.tile-enter::after{animation:none!important}.principle-animated.tile-enter::after{display:none}}
+
+/* V19 — Cinematic values sequence and subtle editorial portrait entrances. */
+.practice.section-pad{padding-top:clamp(38px,4.2vw,66px)}
+.practice-head{margin-top:0;align-items:center}
+.practice-head .display{margin-top:0}
+.poster-sub{display:block;text-align:center}
+.poster-sub p{margin-inline:auto;max-width:620px;text-align:center}
+.principle-animated.tile-enter>.principle-motion{animation:cinematicValuesRise 1.25s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(var(--tile-i,0)*190ms)}
+.principle-animated.tile-enter::after{animation:cinematicValuesRule 1.25s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(var(--tile-i,0)*190ms);height:2px}
+.principle-animated.tile-enter .principle-motion>span{display:block;animation:cinematicValuesDetail 1.05s cubic-bezier(.19,1,.22,1) both;animation-delay:calc(100ms + var(--tile-i,0)*190ms)}
+.principle-animated.tile-enter .principle-motion>p{animation:cinematicValuesDetail 1.15s cubic-bezier(.19,1,.22,1) both;animation-delay:calc(210ms + var(--tile-i,0)*190ms)}
+@keyframes cinematicValuesRise{from{opacity:.3;transform:translate3d(0,72px,0)}to{opacity:1;transform:translate3d(0,0,0)}}
+@keyframes cinematicValuesRule{from{transform:scaleX(0);opacity:.25}to{transform:scaleX(1);opacity:.85}}
+@keyframes cinematicValuesDetail{from{opacity:.5;translate:0 13px}to{opacity:1;translate:0 0}}
+.poster-animated{--bio-entry:-34px;--credentials-entry:34px}
+.poster-animated.poster-reverse{--bio-entry:34px;--credentials-entry:-34px}
+.poster-animated.row-enter .poster-bio{animation:peopleBioIn .95s cubic-bezier(.16,1,.3,1) both}
+.poster-animated.row-enter .poster-portrait{animation:peoplePortraitIn 1.05s cubic-bezier(.16,1,.3,1) both;animation-delay:80ms}
+.poster-animated.row-enter .poster-credentials{animation:peopleCredentialsIn 1.05s cubic-bezier(.16,1,.3,1) both;animation-delay:160ms}
+.poster-animated.row-enter .poster-bigword{animation:peopleWordIn 1.25s cubic-bezier(.16,1,.3,1) both!important;animation-delay:100ms!important}
+@keyframes peopleBioIn{from{opacity:.55;transform:translate3d(var(--bio-entry),0,0)}to{opacity:1;transform:translate3d(0,0,0)}}
+@keyframes peoplePortraitIn{from{opacity:.6;transform:translate3d(0,18px,0) scale(.985)}to{opacity:1;transform:translate3d(0,0,0) scale(1)}}
+@keyframes peopleCredentialsIn{from{opacity:.5;transform:translate3d(var(--credentials-entry),0,0)}to{opacity:1;transform:translate3d(0,0,0)}}
+@keyframes peopleWordIn{from{opacity:.45;transform:translate3d(var(--credentials-entry),-50%,0)}to{opacity:1;transform:translate3d(0,-50%,0)}}
+@media(max-width:700px){
+ .practice.section-pad{padding-top:34px}
+ .poster-sub p{text-align:center}
+ .principle-animated.tile-enter>.principle-motion,.principle-animated.tile-enter::after,.principle-animated.tile-enter .principle-motion>span,.principle-animated.tile-enter .principle-motion>p{animation-delay:0ms;animation-duration:.9s}
+ .poster-animated{--bio-entry:-18px;--credentials-entry:18px}
+ .poster-animated.poster-reverse{--bio-entry:18px;--credentials-entry:-18px}
+}
+@media(prefers-reduced-motion:reduce){
+ .principle-animated.tile-enter>.principle-motion,.principle-animated.tile-enter::after,.principle-animated.tile-enter .principle-motion>span,.principle-animated.tile-enter .principle-motion>p,.poster-animated.row-enter .poster-bio,.poster-animated.row-enter .poster-portrait,.poster-animated.row-enter .poster-credentials,.poster-animated.row-enter .poster-bigword{animation:none!important}
+}
